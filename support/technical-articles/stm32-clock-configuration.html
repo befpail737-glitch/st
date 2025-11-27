@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STM32 Clock Configuration Guide - ST Agent - LiTong</title>
+    <meta name="description" content="Complete guide to STM32 clock configuration. Learn how to properly configure the complex clock tree for optimal performance and power efficiency.">
+    <meta name="keywords" content="STM32 clock configuration, clock tree, PLL, oscillator, RCC, STM32H7 clocking">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "STM32 Clock Configuration Guide",
+        "description": "Complete guide to STM32 clock configuration for optimal performance",
+        "author": {
+            "@type": "Organization",
+            "name": "LiTong Technical Team"
+        },
+        "datePublished": "2025-11-27",
+        "dateModified": "2025-11-27"
+    }
+    </script>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <a href="../../index.html">
+                    <h1 class="logo">LiTong<span class="primary-color">.com</span></h1>
+                    <p class="tagline">Authorized ST Distributor</p>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../products/index.html">Products</a></li>
+                    <li><a href="../../solutions/index.html">Solutions</a></li>
+                    <li><a href="../index.html">Support</a></li>
+                    <li><a href="../../news/index.html">News</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                    <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../../index.html">Home</a> <span>/</span> <a href="../index.html">Support</a> <span>/</span> <span>STM32 Clock Configuration Guide</span>
+        </div>
+    </div>
+
+    <!-- Article Content -->
+    <article class="article-content">
+        <div class="container">
+            <header class="article-header">
+                <h1>STM32 Clock Configuration Guide: Mastering the Complex Clock Tree</h1>
+                <div class="article-meta">
+                    <span class="date">Published: November 27, 2025</span>
+                    <span class="author">By LiTong Technical Team</span>
+                    <span class="read-time">12 min read</span>
+                </div>
+            </header>
+            
+            <div class="article-body">
+                <p class="article-intro">The STM32 microcontroller clock system is one of its most critical and complex subsystems. Properly configuring the clock tree is essential for achieving optimal performance, power efficiency, and system stability. This comprehensive guide explains the STM32 clock architecture and provides practical steps for proper configuration.</p>
+                
+                <h2>Understanding the STM32 Clock Architecture</h2>
+                <p>STM32 microcontrollers feature sophisticated clock systems that allow flexibility in achieving required frequencies for different peripherals while optimizing power consumption. The clock system includes multiple oscillators, phase-locked loops (PLLs), and clock switching mechanisms.</p>
+                
+                <h3>Primary Clock Sources</h3>
+                <p>STM32 devices typically include multiple clock sources:</p>
+                <ul>
+                    <li><strong>HSE (High-Speed External)</strong>: External crystal or oscillator, typically 4-26MHz for most STM32 series, or up to 50MHz for some high-performance series</li>
+                    <li><strong>HSI (High-Speed Internal)</strong>: Factory-trimmed RC oscillator, typically 16MHz</li>
+                    <li><strong>LSE (Low-Speed External)</strong>: 32.768kHz crystal for RTC</li>
+                    <li><strong>LSI (Low-Speed Internal)</strong>: Low-power RC oscillator, typically 32kHz</li>
+                    <li><strong>MSI (Multi-Speed Internal)</strong>: Available in many STM32 series, provides multiple frequency options (e.g., 100kHz to 48MHz)</li>
+                </ul>
+                
+                <h3>Phase-Locked Loops (PLLs)</h3>
+                <p>PLLs are critical for generating higher frequencies than the primary oscillators can provide. Modern STM32 devices often include multiple PLLs to generate different frequencies for different system domains:</p>
+                <ul>
+                    <li><strong>PLL1</strong>: Typically used for main system clock (SYSCLK)</li>
+                    <li><strong>PLL2</strong>: Often used for specialized peripherals or secondary system domains</li>
+                    <li><strong>PLL3</strong>: Commonly used for audio, display, or other application-specific clocks</li>
+                </ul>
+                
+                <h2>STM32H7 Clock System Example</h2>
+                <p>The STM32H7 series represents one of the most sophisticated clock systems in the STM32 portfolio. It features multiple clock domains and supports up to 400MHz core frequency on some variants.</p>
+                
+                <h3>Clock Domains in STM32H7</h3>
+                <p>The STM32H7 series divides the system into multiple clock domains:</p>
+                <ul>
+                    <li><strong>Core domain</strong>: Contains CPU, CPU D-Cache, and system bus matrix</li>
+                    <li><strong>AXI domain</strong>: High-speed bus for internal and external memories</li>
+                    <li><strong>Memory interface domain</strong>: Controls memory interfaces (Flash, SRAM)</li>
+                    <li><strong>Bus domain</strong>: AHB and APB buses</li>
+                    <li><strong>SRAM domain</strong>: System SRAM</li>
+                </ul>
+                
+                <h3>Configuring the STM32H7 Clock Tree</h3>
+                <p>Setting up the STM32H7 clock system involves several key steps:</p>
+                
+                <h4>1. Enable Power Management</h4>
+                <p>Before configuring clocks, ensure proper power management configuration:</p>
+                <pre><code>// Enable power interface clock
+RCC->APB1ENR1 |= RCC_APB1ENR1_PWREN;
+
+// Configure voltage scaling to VOS1 for maximum performance
+PWR->D3CR |= PWR_D3CR_VOS_0;  // Set to range 1
+while((PWR->D3CR & PWR_D3CR_VOSRDY) == 0);  // Wait for voltage scaling</code></pre>
+                
+                <h4>2. Select Clock Source</h4>
+                <p>Typically, start with MSI at a low frequency, then switch to HSE and configure PLLs:</p>
+                <pre><code>// Enable HSE
+RCC->CR |= RCC_CR_HSEON;
+while((RCC->CR & RCC_CR_HSERDY) == 0);  // Wait for HSE to be ready
+
+// Set HSE as reference for PLLs
+RCC->PLLCKSELR |= RCC_PLLCKSELR_PLLSRC_1; // HSE as PLL source</code></pre>
+                
+                <h4>3. Configure PLLs</h4>
+                <p>Configure PLL1 for the main system clock:</p>
+                <pre><code>// Disable PLLs during configuration
+RCC->CR &= ~RCC_CR_PLL1ON;
+RCC->CR &= ~RCC_CR_PLL2ON;
+RCC->CR &= ~RCC_CR_PLL3ON;
+
+// Configure PLL1 for 400MHz output
+// Input frequency: 25MHz HSE
+// VCO frequency: 800MHz (M division factor of 25MHz/25MHz = 1, N multiplication factor of 800)
+// Output frequency: 400MHz (P division factor of 2)
+RCC->PLLCKSELR = (RCC->PLLCKSELR & ~RCC_PLLCKSELR_DIVM1) | (1U << RCC_PLLCKSELR_DIVM1_Pos);
+RCC->PLL1DIVR = (RCC->PLL1DIVR & ~(RCC_PLL1DIVR_N1 | RCC_PLL1DIVR_P1)) | 
+                ((800-1) | ((2-1) << RCC_PLL1DIVR_P1_Pos));
+
+// Enable PLL1 and wait for lock
+RCC->CR |= RCC_CR_PLL1ON;
+while((RCC->CR & RCC_CR_PLL1RDY) == 0);</code></pre>
+                
+                <h4>4. Configure System Clock</h4>
+                <pre><code>// Select PLL1 as system clock
+RCC->CFGR = (RCC->CFGR & ~RCC_CFGR_SW) | RCC_CFGR_SW_PLL1;
+while(((RCC->CFGR >> RCC_CFGR_SWS_Pos) & 0x7) != 0x3);  // Wait for switch</code></pre>
+                
+                <h2>Best Practices for Clock Configuration</h2>
+                
+                <h3>1. Use STM32CubeMX for Initial Configuration</h3>
+                <p>STMicroelectronics' STM32CubeMX tool is invaluable for visualizing and configuring the complex clock tree. It helps ensure that frequency limits and ratios are respected:</p>
+                <ul>
+                    <li>Visual representation of the clock tree</li>
+                    <li>Automatic calculation of PLL parameters</li>
+                    <li>Validation of frequency limits</li>
+                    <li>Generation of initialization code</li>
+                </ul>
+                
+                <h3>2. Consider Power Management</h3>
+                <p>Different clock configurations have different power implications:</p>
+                <ul>
+                    <li>Use HSI when high precision isn't required</li>
+                    <li>Switch to lower frequency for low-power modes</li>
+                    <li>Disable unused clock sources to save power</li>
+                    <li>Use MSI for moderate frequencies with low power</li>
+                </ul>
+                
+                <h3>3. Verify Timing Requirements</h3>
+                <p>Ensure all peripherals operate within their specified frequency ranges:</p>
+                <ul>
+                    <li>APB1 clocks typically limited to 100MHz</li>
+                    <li>APB2 clocks typically limited to 100MHz</li>
+                    <li>Flash access requires appropriate wait states based on frequency</li>
+                    <li>USB requires specific 48MHz clocks (often from PLL48CLK)</li>
+                </ul>
+                
+                <h2>Common Clock Configuration Pitfalls</h2>
+                
+                <h3>1. PLL Parameter Errors</h3>
+                <p>Incorrect PLL parameters can prevent the system from starting or cause unstable operation:</p>
+                <ul>
+                    <li>Fvco must be within valid range (typically 150-420MHz for STM32H7, 192-836MHz for other series)</li>
+                    <li>Fout must be within valid range (typically up to 400MHz for STM32H7)</li>
+                    <li>Division factors must be within valid ranges</li>
+                </ul>
+                
+                <h3>2. Flash Wait States</h3>
+                <p>Forgetting to configure flash wait states when increasing frequency will cause unpredictable behavior:</p>
+                <pre><code>// For STM32H7 at 400MHz
+FLASH->ACR = FLASH_ACR_LATENCY_7WS | FLASH_ACR_PRFTEN | FLASH_ACR_ICEN | FLASH_ACR_DCEN;</code></pre>
+                
+                <h3>3. Clock Domain Conflicts</h2>
+                <p>In STM32H7, ensure that different domains are configured appropriately:</p>
+                <ul>
+                    <li>Core domain (D1) can run up to 400MHz</li>
+                    <li>AXI domain (D1) limited to 200MHz</li>
+                    <li>AHB domains (D2/D3) limited to 200MHz</li>
+                    <li>APB domains (D2/D3) limited to 100MHz</li>
+                </ul>
+                
+                <h2>Advanced Clock Features</h2>
+                
+                <h3>48MHz Clock for USB</h3>
+                <p>Many STM32 applications require a precise 48MHz clock for USB:</p>
+                <pre><code>// Configure PLL for 48MHz USB clock
+// Using HSE=25MHz, this requires: 25MHz * 96 / 50 = 48MHz
+RCC->PLLCKSELR = (RCC->PLLCKSELR & ~RCC_PLLCKSELR_DIVM3) | (1U << RCC_PLLCKSELR_DIVM3_Pos);
+RCC->PLL3DIVR = (RCC->PLL3DIVR & ~(RCC_PLL3DIVR_N3 | RCC_PLL3DIVR_Q3)) | 
+                ((96-1) | ((50-1) << RCC_PLL3DIVR_Q3_Pos));
+
+RCC->CR |= RCC_CR_PLL3ON;
+while((RCC->CR & RCC_CR_PLL3RDY) == 0);
+
+// Route to USB
+RCC->D2CCIP2R = (RCC->D2CCIP2R & ~RCC_D2CCIP2R_USBSEL) | RCC_D2CCIP2R_USBSEL_1; // PLL3 Q clock</code></pre>
+                
+                <h3>RTC Clock Configuration</h3>
+                <p>Configure the RTC clock using LSE, LSI, or HSE:</p>
+                <pre><code>// Enable LSE
+RCC->BDCR |= RCC_BDCR_LSEON;
+while((RCC->BDCR & RCC_BDCR LSERDY) == 0);
+
+// Select LSE as RTC clock
+RCC->BDCR = (RCC->BDCR & ~RCC_BDCR_RTCSEL) | RCC_BDCR_RTCSEL_0;</code></pre>
+                
+                <h2>Debugging Clock Issues</h2>
+                
+                <h3>Monitoring Clock Frequencies</h3>
+                <p>STM32H7 provides clock monitoring capabilities that can help debug clock issues:</p>
+                <pre><code>// Enable clock security system for HSE
+RCC->CR |= RCC_CR_CSSHSEON;</code></pre>
+                
+                <h3>Checking System Status</h3>
+                <p>Always verify clock configuration after setup:</p>
+                <pre><code>// Get current clock frequencies
+uint32_t SystemCoreClock = HAL_RCC_GetSysClockFreq();
+uint32_t APB1CLK = HAL_RCC_GetPCLK1Freq();
+uint32_t APB2CLK = HAL_RCC_GetPCLK2Freq();</code></pre>
+                
+                <h2>Conclusion</h2>
+                <p>Proper STM32 clock configuration is critical for achieving optimal performance, power efficiency, and system stability. The complex clock tree of modern STM32 devices provides great flexibility but requires careful attention to frequency limits, wait states, and domain constraints.</p>
+                
+                <p>Key takeaways include:</p>
+                <ul>
+                    <li>Always use tools like STM32CubeMX for initial configuration</li>
+                    <li>Verify all frequency limits and ratios</li>
+                    <li>Configure flash wait states appropriately</li>
+                    <li>Consider power implications of different configurations</li>
+                    <li>Test thoroughly with your specific application</li>
+                </ul>
+                
+                <p>For complex applications or when facing specific challenges, consult the reference manual for your specific STM32 variant and consider reaching out to our technical support team.</p>
+            </div>
+            
+            <!-- Related Articles -->
+            <div class="related-articles">
+                <h3>Related Articles</h3>
+                <div class="articles-grid">
+                    <a href="../../news/technical/power-optimization.html" class="article-card">
+                        <h4>Optimizing Power Consumption with STM32</h4>
+                        <p>Learn advanced techniques for minimizing power in STM32 designs using low-power modes</p>
+                    </a>
+                    <a href="../../news/technical/security-implementation.html" class="article-card">
+                        <h4>STM32 Security Implementation</h4>
+                        <p>Implementing hardware and software security features in STM32 applications</p>
+                    </a>
+                    <a href="../../news/technical/realtime-debugging.html" class="article-card">
+                        <h4>Real-time Debugging with STM32</h4>
+                        <p>Advanced debugging techniques for real-time applications using ST-Link</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Contact Sidebar -->
+    <section class="contact-sidebar">
+        <div class="container">
+            <h3>Need Clock Configuration Support?</h3>
+            <p>Our STM32 experts can help with complex clock tree configurations.</p>
+            <ul>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>WhatsApp: +86 15013702378</div>
+                </li>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-weixin"></i></div>
+                    <div>WeChat: +86 18612518271</div>
+                </li>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>Email: stm32-support@elec-distributor.com</div>
+                </li>
+            </ul>
+            <a href="../../contact.html" class="btn btn-primary">Request Technical Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>LiTong Group</h3>
+                    <p>Global authorized distributor of STMicroelectronics components with technical expertise and reliable supply chain.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="../../products/microcontrollers/index.html">STM32 MCUs</a></li>
+                        <li><a href="../../products/microcontrollers/index.html">STM8 MCUs</a></li>
+                        <li><a href="../../products/power-devices/index.html">Power Devices</a></li>
+                        <li><a href="../../products/sensors/index.html">MEMS Sensors</a></li>
+                        <li><a href="../../products/analog/index.html">Analog & Power</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="../../solutions/smart-home/index.html">Smart Home</a></li>
+                        <li><a href="../../solutions/industrial/index.html">Industrial</a></li>
+                        <li><a href="../../solutions/automotive/index.html">Automotive</a></li>
+                        <li><a href="../../solutions/medical/index.html">Medical</a></li>
+                        <li><a href="../../solutions/power-charging/index.html">Power & Charging</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="../../contact.html">Global Offices</a></li>
+                        <li><a href="../../contact.html">Request Quote</a></li>
+                        <li><a href="../../contact.html">Technical Support</a></li>
+                        <li><a href="../../contact.html">Sample Request</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LiTong Group. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="../../sitemap.xml">Sitemap</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>

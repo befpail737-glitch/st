@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STM32 Ecosystem Support - ST Agent - LiTong</title>
+    <meta name="description" content="Comprehensive STM32 development ecosystem support. STM32CubeMX, HAL libraries, IDE guides, and development resources.">
+    <meta name="keywords" content="STM32 support, STM32CubeMX, HAL libraries, STM32 IDE, STM32 development tools">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "STM32 Ecosystem Support",
+        "description": "Comprehensive STM32 development ecosystem support",
+        "url": "https://st.elec-distributor.com/support/stm32-ecosystem/"
+    }
+    </script>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <a href="../../index.html">
+                    <h1 class="logo">LiTong<span class="primary-color">.com</span></h1>
+                    <p class="tagline">Authorized ST Distributor</p>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../products/index.html">Products</a></li>
+                    <li><a href="../../solutions/index.html">Solutions</a></li>
+                    <li><a href="../index.html">Support</a></li>
+                    <li><a href="../../news/index.html">News</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                    <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../../index.html">Home</a> <span>/</span> <a href="../index.html">Support</a> <span>/</span> <span>STM32 Ecosystem</span>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <section class="page-content">
+        <div class="container">
+            <h1>STM32 Development Ecosystem</h1>
+            <p class="page-intro">The STM32 ecosystem provides everything needed to develop, debug, and deploy applications using STM32 microcontrollers. From the STM32CubeMX configuration tool to HAL libraries and development IDEs, our comprehensive suite of tools accelerates your design process and reduces time-to-market.</p>
+            
+            <!-- Ecosystem Overview -->
+            <div class="ecosystem-overview">
+                <h2>STM32Cube Ecosystem Components</h2>
+                <div class="overview-grid">
+                    <div class="overview-card">
+                        <h3>STM32CubeMX</h3>
+                        <p>The graphical software configuration tool that allows easy generation of C initialization code for any combination of STM32 peripherals and middleware.</p>
+                        <a href="#" class="btn btn-secondary">Download</a>
+                    </div>
+                    <div class="overview-card">
+                        <h3>HAL & LL Libraries</h3>
+                        <p>Hardware Abstraction Layer (HAL) and Low-Layer (LL) APIs providing comprehensive feature coverage of all STM32 peripherals.</p>
+                        <a href="#" class="btn btn-secondary">Access Libraries</a>
+                    </div>
+                    <div class="overview-card">
+                        <h3>Middleware</h3>
+                        <p>Comprehensive collection of software libraries (USB, TCP/IP, FATFS, Graphics) for specific applications.</p>
+                        <a href="#" class="btn btn-secondary">Explore Middleware</a>
+                    </div>
+                    <div class="overview-card">
+                        <h3>IDE & Development Tools</h3>
+                        <p>STM32CubeIDE based on Eclipse for comprehensive development environment with debugging and analysis tools.</p>
+                        <a href="#" class="btn btn-secondary">Download IDE</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Getting Started Guides -->
+            <div class="getting-started">
+                <h2>Getting Started with STM32</h2>
+                <div class="guide-sections">
+                    <div class="guide-card">
+                        <h3>STM32CubeMX Setup</h3>
+                        <p>Learn how to install and configure the STM32CubeMX tool for your specific STM32 microcontroller:</p>
+                        <ul>
+                            <li>Installation and system requirements</li>
+                            <li>Microcontroller selection and configuration</li>
+                            <li>Pin assignment and clock tree setup</li>
+                            <li>Middleware and driver inclusion</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">View Guide</a>
+                    </div>
+                    <div class="guide-card">
+                        <h3>HAL Library Programming</h3>
+                        <p>Understanding the Hardware Abstraction Layer and how to use it effectively:</p>
+                        <ul>
+                            <li>Initialization sequences and best practices</li>
+                            <li>Peripheral configuration using HAL</li>
+                            <li>Interrupt handling and callbacks</li>
+                            <li>Power management with HAL</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">View Guide</a>
+                    </div>
+                    <div class="guide-card">
+                        <h3>STM32CubeIDE Workflow</h3>
+                        <p>Complete workflow from project creation to deployment:</p>
+                        <ul>
+                            <li>Project creation and configuration</li>
+                            <li>Code editing and debugging</li>
+                            <li>Performance analysis tools</li>
+                            <li>Firmware update and deployment</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">View Guide</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Development Tools -->
+            <div class="development-tools">
+                <h2>Essential Development Tools</h2>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <div class="icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <h3>STM32CubeMX</h3>
+                        <p>Configuration tool for initializing STM32 peripherals and generating C code.</p>
+                        <ul>
+                            <li>Pin assignment</li>
+                            <li>Clock tree configuration</li>
+                            <li>Middleware selection</li>
+                            <li>Code generation</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Download</a>
+                    </div>
+                    <div class="tool-card">
+                        <div class="icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>STM32CubeIDE</h3>
+                        <p>Complete development environment based on Eclipse with C/C++ development tools.</p>
+                        <ul>
+                            <li>Editor and debugger</li>
+                            <li>Project management</li>
+                            <li>Performance analysis</li>
+                            <li>Integrated debugging</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Download</a>
+                    </div>
+                    <div class="tool-card">
+                        <div class="icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>ST-Link Debugger</h3>
+                        <p>Programming and debugging tool for STM32 microcontrollers.</p>
+                        <ul>
+                            <li>Firmware programming</li>
+                            <li>Real-time debugging</li>
+                            <li>Trace analysis</li>
+                            <li>Voltage regulation</li>
+                        </ul>
+                        <a href="#" class="btn btn-secondary">Get Hardware</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Articles -->
+            <div class="technical-articles">
+                <h2>Featured Technical Articles</h2>
+                <div class="articles-grid">
+                    <div class="article-card">
+                        <h3>Optimizing Power Consumption with STM32</h3>
+                        <p>Learn advanced techniques for minimizing power consumption in STM32 designs using the various low-power modes.</p>
+                        <div class="article-meta">
+                            <span class="date">Nov 15, 2025</span>
+                            <span class="read-time">8 min read</span>
+                        </div>
+                        <a href="../../news/technical/power-optimization.html" class="btn btn-secondary">Read Article</a>
+                    </div>
+                    <div class="article-card">
+                        <h3>STM32H7 Clock Configuration Guide</h3>
+                        <p>Detailed guide to configuring the complex clock tree of the STM32H7 series for optimal performance.</p>
+                        <div class="article-meta">
+                            <span class="date">Nov 10, 2025</span>
+                            <span class="read-time">12 min read</span>
+                        </div>
+                        <a href="../../news/technical/h7-clocking.html" class="btn btn-secondary">Read Article</a>
+                    </div>
+                    <div class="article-card">
+                        <h3>Real-time Debugging with STM32</h3>
+                        <p>Advanced debugging techniques for real-time applications using ST-Link and development tools.</p>
+                        <div class="article-meta">
+                            <span class="date">Nov 5, 2025</span>
+                            <span class="read-time">10 min read</span>
+                        </div>
+                        <a href="../../news/technical/realtime-debugging.html" class="btn btn-secondary">Read Article</a>
+                    </div>
+                    <div class="article-card">
+                        <h3>STM32 Security Implementation</h3>
+                        <p>Securing your STM32 applications with hardware and software security features.</p>
+                        <div class="article-meta">
+                            <span class="date">Oct 29, 2025</span>
+                            <span class="read-time">15 min read</span>
+                        </div>
+                        <a href="../../news/technical/security-implementation.html" class="btn btn-secondary">Read Article</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAE Insights -->
+            <div class="fae-insights">
+                <h2>Field Application Engineer Insights</h2>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h3>STM32G4 ADC Configuration Tips</h3>
+                        <p><strong>FAE: Chen Wei</strong> - The STM32G4 series includes advanced ADCs with CORDIC and FPU. Proper configuration of sampling time and ADC clock is critical for achieving specified accuracy. When designing precision measurement applications, use the integrated sigma-delta functionality and digital filters to enhance measurement quality.</p>
+                    </div>
+                    <div class="insight-card">
+                        <h3>Using LL vs HAL in Performance-Critical Code</h3>
+                        <p><strong>FAE: Maria Rodriguez</strong> - While HAL provides ease of use, LL libraries offer better performance and lower code size for time-critical applications. Consider using LL for high-frequency operations while maintaining HAL for less critical peripherals.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h3>Frequently Asked Questions</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is the difference between HAL and LL libraries?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>The Hardware Abstraction Layer (HAL) provides a higher-level API that simplifies peripheral programming and offers portability across STM32 series. The Low-Layer (LL) drivers provide direct access to peripheral registers with higher performance and lower code size, but require more detailed knowledge of the hardware. For beginners, HAL is recommended, while experienced developers might choose LL for performance-critical applications.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How do I configure STM32CubeMX for a new project?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Start by selecting your specific STM32 microcontroller in the database. Then assign your external components to the appropriate pins, configure the clock tree to achieve your desired frequencies, enable the peripherals you need, and include any required middleware. STM32CubeMX will then generate the initialization code which you can integrate into your project in STM32CubeIDE.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can I switch between CubeMX and manual code configuration?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Yes, STM32CubeMX generates code in a way that allows you to modify it manually without breaking the generated portions. You can add custom code in designated sections that won't be overwritten when you update the configuration in CubeMX. However, significant changes to generated code may require careful management when updating the configuration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Sidebar -->
+    <section class="contact-sidebar">
+        <div class="container">
+            <h3>Need STM32 Development Support?</h3>
+            <p>Our STM32 experts can help with configuration, debugging, and optimization.</p>
+            <ul>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>WhatsApp: +86 15013702378</div>
+                </li>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-weixin"></i></div>
+                    <div>WeChat: +86 18612518271</div>
+                </li>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>Email: stm32-support@elec-distributor.com</div>
+                </li>
+            </ul>
+            <a href="../../contact.html" class="btn btn-primary">Request STM32 Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>LiTong Group</h3>
+                    <p>Global authorized distributor of STMicroelectronics components with technical expertise and reliable supply chain.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="../../products/microcontrollers/index.html">STM32 MCUs</a></li>
+                        <li><a href="../../products/microcontrollers/index.html">STM8 MCUs</a></li>
+                        <li><a href="../../products/power-devices/index.html">Power Devices</a></li>
+                        <li><a href="../../products/sensors/index.html">MEMS Sensors</a></li>
+                        <li><a href="../../products/analog/index.html">Analog & Power</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="../../solutions/smart-home/index.html">Smart Home</a></li>
+                        <li><a href="../../solutions/industrial/index.html">Industrial</a></li>
+                        <li><a href="../../solutions/automotive/index.html">Automotive</a></li>
+                        <li><a href="../../solutions/medical/index.html">Medical</a></li>
+                        <li><a href="../../solutions/power-charging/index.html">Power & Charging</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="../../contact.html">Global Offices</a></li>
+                        <li><a href="../../contact.html">Request Quote</a></li>
+                        <li><a href="../../contact.html">Technical Support</a></li>
+                        <li><a href="../../contact.html">Sample Request</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LiTong Group. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="../../sitemap.xml">Sitemap</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>

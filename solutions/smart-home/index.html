@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Matter Gateway Solution - ST Agent - LiTong</title>
+    <meta name="description" content="Complete STM32WB-based Matter gateway solution for smart home applications. Connect, control and automate your smart home devices.">
+    <meta name="keywords" content="Smart home solution, Matter gateway, STM32WB, connected home, IoT gateway, smart home hub">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Smart Home Matter Gateway Solution",
+        "description": "Complete STM32WB-based Matter gateway solution for smart home applications",
+        "url": "https://st.elec-distributor.com/solutions/smart-home/"
+    }
+    </script>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <a href="../../index.html">
+                    <h1 class="logo">LiTong<span class="primary-color">.com</span></h1>
+                    <p class="tagline">Authorized ST Distributor</p>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../products/index.html">Products</a></li>
+                    <li><a href="../index.html">Solutions</a></li>
+                    <li><a href="../../support/index.html">Support</a></li>
+                    <li><a href="../../news/index.html">News</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                    <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../../index.html">Home</a> <span>/</span> <a href="../index.html">Solutions</a> <span>/</span> <span>Smart Home</span>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <section class="page-content">
+        <div class="container">
+            <h1>Smart Home Matter Gateway Solution</h1>
+            <p class="page-intro">Our comprehensive Matter-compatible gateway solution leverages the STM32WB series wireless microcontrollers to provide seamless connectivity for your entire smart home ecosystem. This solution enables easy integration and control of various smart devices from different manufacturers, providing a unified and secure smart home experience.</p>
+            
+            <!-- Solution Diagram -->
+            <div class="solution-diagram">
+                <h2>Solution Overview</h2>
+                <div class="diagram-container">
+                    <div class="diagram">
+                        <div class="gateway">
+                            <i class="fas fa-wifi"></i>
+                            <h3>Matter Gateway</h3>
+                            <p>STM32WB Series</p>
+                        </div>
+                        <div class="connection-lines">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="devices-grid">
+                            <div class="device">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>Smart Lights</p>
+                            </div>
+                            <div class="device">
+                                <i class="fas fa-lock"></i>
+                                <p>Smart Locks</p>
+                            </div>
+                            <div class="device">
+                                <i class="fas fa-thermometer-half"></i>
+                                <p>Thermostats</p>
+                            </div>
+                            <div class="device">
+                                <i class="fas fa-door-open"></i>
+                                <p>Smart Plugs</p>
+                            </div>
+                            <div class="device">
+                                <i class="fas fa-cctv"></i>
+                                <p>Cameras</p>
+                            </div>
+                            <div class="device">
+                                <i class="fas fa-window-maximize"></i>
+                                <p>Blinds</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution Features -->
+            <div class="solution-features">
+                <h2>Core Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Matter Compatibility</h3>
+                        <p>Fully compliant with Matter 1.0 specification for universal smart home interoperability.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">
+                            <i class="fas fa-bluetooth"></i>
+                        </div>
+                        <h3>Multi-Protocol Support</h3>
+                        <p>Supports Wi-Fi, Thread, Bluetooth LE for connecting various smart devices.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Enhanced Security</h3>
+                        <p>Hardware security features including secure element support for encryption.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Energy Efficient</h3>
+                        <p>Ultra-low power STM32WB design for always-on IoT gateway applications.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended BOM -->
+            <div class="bom-section">
+                <h2>Recommended BOM</h2>
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>Component</th>
+                            <th>Part Number</th>
+                            <th>Quantity</th>
+                            <th>Specifications</th>
+                            <th>ST Product Link</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Wireless MCU</td>
+                            <td>STM32WB5MMG</td>
+                            <td>1</td>
+                            <td>ARM Cortex-M4, 1M Flash, 256K RAM, Module</td>
+                            <td><a href="../../products/microcontrollers/stm32wb.html">View Product</a></td>
+                        </tr>
+                        <tr>
+                            <td>Power Management</td>
+                            <td>STM32G071RB</td>
+                            <td>1</td>
+                            <td>ARM Cortex-M0+, 128K Flash, Power Control</td>
+                            <td><a href="../../products/microcontrollers/stm32g0.html">View Product</a></td>
+                        </tr>
+                        <tr>
+                            <td>Secure Element</td>
+                            <td>STSAFE-A110</td>
+                            <td>1</td>
+                            <td>Matter Security, Crypto Authentication</td>
+                            <td><a href="../../products/analog/crypto.html">View Product</a></td>
+                        </tr>
+                        <tr>
+                            <td>Connectivity</td>
+                            <td>SPBTLE-RF</td>
+                            <td>1</td>
+                            <td>Bluetooth 5.0, 2.4GHz RF Transceiver</td>
+                            <td><a href="../../products/wireless/bluetooth.html">View Product</a></td>
+                        </tr>
+                        <tr>
+                            <td>Memory</td>
+                            <td>MT48LC2M32B2P</td>
+                            <td>1</td>
+                            <td>64Mbit SDRAM for gateway processing</td>
+                            <td><a href="../../products/memory/sdram.html">View Product</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <a href="../../contact.html" class="btn btn-primary">Request Full BOM</a>
+            </div>
+
+            <!-- Applications -->
+            <div class="solution-applications">
+                <h2>Application Examples</h2>
+                <div class="apps-grid">
+                    <div class="app-card">
+                        <i class="fas fa-house-user"></i>
+                        <h3>Home Automation</h3>
+                        <p>Control lighting, climate, and appliances from a single interface.</p>
+                    </div>
+                    <div class="app-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Security & Monitoring</h3>
+                        <p>Integrate cameras, door locks, and sensors into a unified security system.</p>
+                    </div>
+                    <div class="app-card">
+                        <i class="fas fa-leaf"></i>
+                        <h3>Energy Management</h3>
+                        <p>Monitor and optimize energy consumption across smart devices.</p>
+                    </div>
+                    <div class="app-card">
+                        <i class="fas fa-bell"></i>
+                        <h3>Home Assistant Integration</h3>
+                        <p>Connect with popular home automation platforms.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical Implementation -->
+            <div class="technical-implementation">
+                <h2>Technical Implementation</h2>
+                <p>The Matter gateway solution is built using ST's comprehensive software ecosystem:</p>
+                
+                <h3>Software Components</h3>
+                <ul>
+                    <li><strong>STM32CubeWB</strong>: Complete software package for STM32WB series including HAL drivers and middleware</li>
+                    <li><strong>Matter Stack</strong>: Full implementation of Matter protocol with device types and clusters</li>
+                    <li><strong>Bluetooth LE Stack</strong>: Full Bluetooth 5.0 stack with Mesh support</li>
+                    <li><strong>Thread Stack</strong>: Implementation of the Thread networking protocol</li>
+                    <li><strong>Wi-Fi Middleware</li>
+                </ul>
+                
+                <h3>Development Tools</h3>
+                <ul>
+                    <li>STM32CubeIDE for development and debugging</li>
+                    <li>STM32WB Discovery kit for prototyping (STEVAL-STWINKT1B)</li>
+                    <li>STLINK-V3 programmer/debugger</li>
+                    <li>ST25 NFC Reader for secure commissioning</li>
+                </ul>
+            </div>
+
+            <!-- Core Advantages -->
+            <div class="core-advantages">
+                <h2>Solution Advantages</h2>
+                <div class="advantages-grid">
+                    <div class="advantage-card">
+                        <div class="icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Universal Compatibility</h3>
+                        <p>Works with devices from all major smart home manufacturers.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>Easy Integration</h3>
+                        <p>Simple setup and configuration with smartphone apps.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Future Proof</h3>
+                        <p>Support for upcoming Matter features and updates.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Secure Communication</h3>
+                        <p>End-to-end encryption for all smart home communications.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h3>Frequently Asked Questions</h3>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        What is Matter and why is it important for smart homes?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>Matter is a connectivity standard that enables smart devices from different manufacturers to work together. It simplifies smart home setup, enhances security, and improves device compatibility. The STM32WB series is specifically designed to support Matter implementations with integrated wireless connectivity and security features.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        How does the STM32WB compare to other wireless microcontrollers?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>The STM32WB series uniquely combines an ARM Cortex-M4 core with a dedicated wireless radio core (Cortex-M0+), allowing for efficient processing and real-time wireless communication. It supports multiple protocols simultaneously (Bluetooth LE, 802.15.4 including Thread and Zigbee) and includes hardware security features essential for IoT applications.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Can this gateway support other smart home protocols?
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <p>While the primary focus is on Matter for universal compatibility, the STM32WB's multi-protocol capabilities allow for additional functionality. The solution can be extended to support Zigbee or other protocols if needed, though care must be taken to ensure compliance with certification requirements.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Sidebar -->
+    <section class="contact-sidebar">
+        <div class="container">
+            <h3>Need Smart Home Solution Support?</h3>
+            <p>Our IoT experts can help implement and customize this Matter gateway solution.</p>
+            <ul>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>WhatsApp: +86 15013702378</div>
+                </li>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-weixin"></i></div>
+                    <div>WeChat: +86 18612518271</div>
+                </li>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>Email: smart-home@elec-distributor.com</div>
+                </li>
+            </ul>
+            <a href="../../contact.html" class="btn btn-primary">Request Solution Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>LiTong Group</h3>
+                    <p>Global authorized distributor of STMicroelectronics components with technical expertise and reliable supply chain.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="../../products/microcontrollers/index.html">STM32 MCUs</a></li>
+                        <li><a href="../../products/microcontrollers/index.html">STM8 MCUs</a></li>
+                        <li><a href="../../products/power-devices/index.html">Power Devices</a></li>
+                        <li><a href="../../products/sensors/index.html">MEMS Sensors</a></li>
+                        <li><a href="../../products/analog/index.html">Analog & Power</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="smart-home/index.html">Smart Home</a></li>
+                        <li><a href="industrial/index.html">Industrial</a></li>
+                        <li><a href="automotive/index.html">Automotive</a></li>
+                        <li><a href="medical/index.html">Medical</a></li>
+                        <li><a href="power-charging/index.html">Power & Charging</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="../../contact.html">Global Offices</a></li>
+                        <li><a href="../../contact.html">Request Quote</a></li>
+                        <li><a href="../../contact.html">Technical Support</a></li>
+                        <li><a href="../../contact.html">Sample Request</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LiTong Group. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="../../sitemap.xml">Sitemap</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>

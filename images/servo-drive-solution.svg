@@ -1,0 +1,47 @@
+<svg width="800" height="400" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-family="Arial" font-size="20" fill="#003DA5" font-weight="bold">Industrial Servo Motor Drive</text>
+  
+  <!-- Controller (STM32G4) -->
+  <rect x="150" y="100" width="180" height="100" rx="10" fill="#f5f5f5" stroke="#00A651" stroke-width="2"/>
+  <text x="240" y="130" text-anchor="middle" font-family="Arial" font-size="14" fill="#003DA5" font-weight="bold">Motor Controller</text>
+  <text x="240" y="150" text-anchor="middle" font-family="Arial" font-size="12" fill="#666">STM32G4 Series</text>
+  <circle cx="170" cy="120" r="5" fill="#00A651"/> <!-- Status LED -->
+  
+  <!-- Motor Driver (STSPIN) -->
+  <rect x="380" y="100" width="180" height="100" rx="10" fill="#f5f5f5" stroke="#00A651" stroke-width="2"/>
+  <text x="470" y="130" text-anchor="middle" font-family="Arial" font-size="14" fill="#003DA5" font-weight="bold">Motor Driver</text>
+  <text x="470" y="150" text-anchor="middle" font-family="Arial" font-size="12" fill="#666">STSPIN Series</text>
+  <circle cx="400" cy="120" r="5" fill="#00A651"/> <!-- Status LED -->
+  
+  <!-- Motor -->
+  <rect x="620" y="120" width="100" height="60" rx="30" fill="#e8f4f8" stroke="#003DA5" stroke-width="2"/>
+  <text x="670" y="155" text-anchor="middle" font-family="Arial" font-size="12" fill="#003DA5" font-weight="bold">Servo Motor</text>
+  <circle cx="670" cy="150" r="15" fill="#00A651" opacity="0.5"/>
+  
+  <!-- Connection lines -->
+  <line x1="330" y1="150" x2="380" y2="150" stroke="#00A651" stroke-width="3"/>
+  <line x1="560" y1="150" x2="620" y2="150" stroke="#00A651" stroke-width="3"/>
+  
+  <!-- Rotation arrows -->
+  <path d="M620,140 A10,10 0 1,0 620,160" fill="none" stroke="#00A651" stroke-width="2" marker-end="url(#arrow)"/>
+  
+  <!-- Arrow marker definition -->
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#00A651" />
+    </marker>
+  </defs>
+  
+  <!-- Power supply -->
+  <rect x="200" y="250" width="100" height="60" fill="#e8f4f8" stroke="#003DA5" stroke-width="1"/>
+  <text x="250" y="280" text-anchor="middle" font-family="Arial" font-size="10" fill="#333">Power</text>
+  <text x="250" y="295" text-anchor="middle" font-family="Arial" font-size="10" fill="#333">Supply</text>
+  <line x1="250" y1="250" x2="250" y2="200" stroke="#00A651" stroke-width="2"/>
+  
+  <!-- Feedback -->
+  <rect x="450" y="250" width="100" height="60" fill="#e8f4f8" stroke="#003DA5" stroke-width="1"/>
+  <text x="500" y="280" text-anchor="middle" font-family="Arial" font-size="10" fill="#333">Encoder</text>
+  <text x="500" y="295" text-anchor="middle" font-family="Arial" font-size="10" fill="#333">Feedback</text>
+  <line x1="500" y1="250" x2="500" y2="200" stroke="#00A651" stroke-width="2" stroke-dasharray="4,4"/>
+</svg>

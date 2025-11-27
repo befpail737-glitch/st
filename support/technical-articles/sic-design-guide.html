@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiC Device Design Guide - ST Agent - LiTong</title>
+    <meta name="description" content="Complete guide to designing with Silicon Carbide (SiC) devices. Learn design considerations, gate drive requirements, and system implementation techniques.">
+    <meta name="keywords" content="SiC design, silicon carbide, SiC MOSFET, SiC gate drive, wide bandgap semiconductors">
+    <link rel="stylesheet" href="../../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "SiC Device Design Guide: Designing with Silicon Carbide Power Semiconductors",
+        "description": "Complete guide to designing with Silicon Carbide power devices",
+        "author": {
+            "@type": "Organization",
+            "name": "LiTong Technical Team"
+        },
+        "datePublished": "2025-11-27",
+        "dateModified": "2025-11-27"
+    }
+    </script>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-container">
+                <a href="../../index.html">
+                    <h1 class="logo">LiTong<span class="primary-color">.com</span></h1>
+                    <p class="tagline">Authorized ST Distributor</p>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../../index.html">Home</a></li>
+                    <li><a href="../../products/index.html">Products</a></li>
+                    <li><a href="../../solutions/index.html">Solutions</a></li>
+                    <li><a href="../index.html">Support</a></li>
+                    <li><a href="../../news/index.html">News</a></li>
+                    <li><a href="../../about.html">About</a></li>
+                    <li><a href="../../contact.html">Contact</a></li>
+                </ul>
+                <div class="mobile-menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="../../index.html">Home</a> <span>/</span> <a href="../index.html">Support</a> <span>/</span> <span>SiC Design Guide</span>
+        </div>
+    </div>
+
+    <!-- Article Content -->
+    <article class="article-content">
+        <div class="container">
+            <header class="article-header">
+                <h1>SiC Device Design Guide: Designing with Silicon Carbide Power Semiconductors</h1>
+                <div class="article-meta">
+                    <span class="date">Published: November 27, 2025</span>
+                    <span class="author">By LiTong Technical Team</span>
+                    <span class="read-time">10 min read</span>
+                </div>
+            </header>
+            
+            <div class="article-body">
+                <p class="article-intro">Silicon Carbide (SiC) technology represents a significant advancement in power semiconductor capabilities, offering superior performance in high-voltage, high-frequency applications. This guide explores design considerations, gate drive requirements, and system implementation techniques for SiC devices.</p>
+                
+                <h2>Advantages of SiC Technology</h2>
+                <p>Silicon Carbide devices offer significant advantages over traditional silicon devices:</p>
+                
+                <h3>Superior Material Properties</h3>
+                <ul>
+                    <li>Wide bandgap (3.26 eV vs 1.12 eV for Si)</li>
+                    <li>Higher breakdown field (4 MV/cm vs 0.3 MV/cm for Si)</li>
+                    <li>Higher thermal conductivity (4.9 W/cm•K vs 1.5 W/cm•K for Si)</li>
+                    <li>Higher electron saturation velocity</li>
+                </ul>
+                
+                <h3>Performance Benefits</h3>
+                <ul>
+                    <li>Lower switching losses</li>
+                    <li>Lower conduction losses</li>
+                    <li>Higher switching frequencies possible</li>
+                    <li>Higher temperature operation</li>
+                    <li>Smaller passive components due to higher frequency</li>
+                </ul>
+                
+                <h2>S iC MOSFET Characteristics</h2>
+                
+                <h3>Device Structure</h3>
+                <p>SiC MOSFETs use a planar gate structure with improvements over silicon devices:</p>
+                <ul>
+                    <li>Lower specific on-resistance (RDS(on)) for a given voltage rating</li>
+                    <li>Lower reverse recovery charge (Qrr) in the body diode</li>
+                    <li>Higher temperature capability for both conduction and switching</li>
+                    <li>Higher current density capability</li>
+                </ul>
+                
+                <h3>Key Parameters</h3>
+                <p>Important parameters for SiC devices include:</p>
+                <ul>
+                    <li>RDS(on) - On-state resistance</li>
+                    <li>VGS(th) - Gate threshold voltage</li>
+                    <li>Qg - Gate charge</li>
+                    <li>Qgs - Gate-source charge</li>
+                    <li>Qgd - Gate-drain (Miller) charge</li>
+                    <li>COSS - Output capacitance</li>
+                    <li>CISS - Input capacitance</li>
+                    <li>Crss - Reverse transfer capacitance</li>
+                </ul>
+                
+                <h3>Comparison with Silicon</h3>
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>SiC MOSFET</th>
+                            <th>Silicon MOSFET</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bandgap (eV)</td>
+                            <td>3.26</td>
+                            <td>1.12</td>
+                        </tr>
+                        <tr>
+                            <td>Breakdown Field (MV/cm)</td>
+                            <td>4.0</td>
+                            <td>0.3</td>
+                        </tr>
+                        <tr>
+                            <td>Thermal Conductivity (W/cm•K)</td>
+                            <td>4.9</td>
+                            <td>1.5</td>
+                        </tr>
+                        <tr>
+                            <td>Electron Saturation Velocity</td>
+                            <td>Higher</td>
+                            <td>Lower</td>
+                        </tr>
+                        <tr>
+                            <td>Specific On-Resistance</td>
+                            <td>Lower</td>
+                            <td>Higher</td>
+                        </tr>
+                        <tr>
+                            <td>Max Operating Temperature</td>
+                            <td>200°C</td>
+                            <td>175°C</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <h2>Gate Drive Requirements for SiC MOSFETs</h2>
+                
+                <h3>Gate Drive Voltage Considerations</h3>
+                <p>SiC MOSFETs have different gate drive requirements compared to silicon:</p>
+                <ul>
+                    <li>Positive gate voltage: Typically +15V to +18V for full enhancement</li>
+                    <li>Negative gate voltage: Often -5V to -8V to ensure fast turn-off and prevent false turn-on</li>
+                    <li>Gate threshold: Typically 4-6V (higher than silicon)</li>
+                    <li>Gate voltage tolerance: More sensitive to overvoltage</li>
+                </ul>
+                
+                <h3>Gate Drive Design Guidelines</h3>
+                <p>For optimal performance with SiC devices:</p>
+                <ul>
+                    <li>Use fast switching gate drivers with low resistance</li>
+                    <li>Implement proper Miller clamping to prevent false turn-on</li>
+                    <li>Consider dv/dt effects due to fast switching</li>
+                    <li>Use proper gate resistance for switching speed optimization</li>
+                    <li>Implement under-voltage lockout (UVLO) for protection</li>
+                </ul>
+                
+                <h3>Example Gate Drive Circuit</h3>
+                <p>A typical gate drive circuit for SiC MOSFETs includes:</p>
+                <pre><code>// Example gate drive configuration
+// Using dedicated SiC gate driver like STGAP1AS
+GPIO_InitTypeDef GPIO_InitStruct = {0};
+
+// Configure gate driver control pins
+GPIO_InitStruct.Pin = GATE_ENABLE_PIN;
+GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+GPIO_InitStruct.Pull = GPIO_NOPULL;
+GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_HIGH;
+HAL_GPIO_Init(GATE_PORT, &GPIO_InitStruct);
+
+// Enable driver with proper timing
+HAL_GPIO_WritePin(GATE_PORT, GATE_ENABLE_PIN, GPIO_PIN_SET);
+
+// Gate resistance selection:
+// Lower Rg for faster switching (higher EMI)
+// Higher Rg for slower switching (lower EMI, higher switching loss)
+// Typical values: 1-10 ohms for fast switching</code></pre>
+                
+                <h2>Thermal Design Considerations</h2>
+                
+                <h3>Advantages of SiC Thermal Properties</h3>
+                <p>SiC devices can operate at higher temperatures than silicon:</p>
+                <ul>
+                    <li>Higher junction temperature capability (up to 200°C)</li>
+                    <li>Better thermal conductivity</li>
+                    <li>Lower thermal resistance packages</li>
+                </ul>
+                
+                <h3>Thermal Design Guidelines</h3>
+                <ul>
+                    <li>Design for active cooling when operating at high power densities</li>
+                    <li>Use thermal interface materials with low thermal resistance</li>
+                    <li>Consider layout for optimal heat flow</li>
+                    <li>Implement temperature monitoring and protection</li>
+                </ul>
+                
+                <h2>System Design Considerations</h2>
+                
+                <h3>Parasitic Elements</h3>
+                <p>Due to fast switching, parasitic elements become more significant:</p>
+                <ul>
+                    <li>Minimize loop inductance in power path</li>
+                    <li>Use proper layout techniques (short, wide traces)</li>
+                    <li>Implement snubber circuits if needed</li>
+                    <li>Consider gate ringing and oscillations</li>
+                </ul>
+                
+                <h3>EMI Considerations</h3>
+                <p>Fast switching can increase electromagnetic interference:</p>
+                <ul>
+                    <li>Use proper filtering techniques</li>
+                    <li>Consider spread spectrum techniques</li>
+                    <li>Implement proper shielding</li>
+                    <li>Optimize switching speeds for EMI compliance</li>
+                </ul>
+                
+                <h2>Protection and Reliability</h2>
+                
+                <h3>Short-Circuit Protection</h3>
+                <p>SiC devices offer excellent short-circuit ruggedness:</p>
+                <ul>
+                    <li>Can typically handle 5-10 microseconds short-circuit</li>
+                    <li>Requires fast detection and protection circuits</li>
+                    <li>Desaturation detection for overcurrent</li>
+                </ul>
+                
+                <h3>Overtemperature Protection</h3>
+                <p>SiC devices can operate to higher temperatures but monitoring is still necessary:</p>
+                <ul>
+                    <li>Implement active thermal monitoring</li>
+                    <li>Derate power at high temperatures</li>
+                    <li>Use thermal feedback for control</li>
+                </ul>
+                
+                <h2>Applications Suitable for SiC</h2>
+                
+                <h3>Electric Vehicle Charging</h3>
+                <p>SiC devices excel in EV charging applications:</p>
+                <ul>
+                    <li>Higher frequency operation reduces magnetics size</li>
+                    <li>Higher efficiency increases driving range</li>
+                    <li>Better thermal performance for under-hood applications</li>
+                </ul>
+                
+                <h3>Renewable Energy</h3>
+                <p>Solar inverters and wind power systems benefit from SiC:</p>
+                <ul>
+                    <li>Higher efficiency improves return on investment</li>
+                    <li>Higher frequency reduces magnetic component size</li>
+                    <li>Better high-temperature performance</li>
+                </ul>
+                
+                <h3>Industrial Motor Drives</h3>
+                <p>High-power motor drives can benefit from SiC:</p>
+                <ul>
+                    <li>Higher switching frequencies enable better control</li>
+                    <li>Higher efficiency reduces cooling requirements</li>
+                    <li>Higher temperature capability for harsh environments</li>
+                </ul>
+                
+                <h2>Design Tools and Resources</h2>
+                
+                <h3>Simulation Tools</h3>
+                <p>Use simulation tools to model SiC behavior:</p>
+                <ul>
+                    <li>SPICE models for SiC devices</li>
+                    <li>Thermal simulation tools</li>
+                    <li>EMI simulation capabilities</li>
+                    <li>System-level simulation tools</li>
+                </ul>
+                
+                <h3>Development Resources</h3>
+                <ul>
+                    <li>Evaluation boards for SiC devices</li>
+                    <li>Reference designs</li>
+                    <li>Application notes and design guides</li>
+                    <li>Technical support from distributors</li>
+                </ul>
+                
+                <h2>Conclusion</h2>
+                <p>SiC technology offers significant advantages for high-performance power conversion applications. Proper design practices, including appropriate gate drive, thermal management, and system design considerations, are crucial for maximizing the benefits of SiC devices. The technology is particularly beneficial in applications requiring high efficiency, high power density, or high-temperature operation.</p>
+                
+                <p>Key considerations for SiC design include:</p>
+                <ul>
+                    <li>Proper gate drive design with appropriate voltage levels</li>
+                    <li>Attention to parasitic elements due to fast switching</li>
+                    <li>Thermal management leveraging SiC's superior properties</li>
+                    <li>EMI considerations when operating at high frequencies</li>
+                    <li>Proper protection mechanisms for reliability</li>
+                </ul>
+                
+                <p>As SiC technology continues to evolve, staying informed about the latest devices and best practices is essential for maximizing system performance. Consider working with experienced suppliers who can provide technical guidance and support.</p>
+            </div>
+            
+            <!-- Related Articles -->
+            <div class="related-articles">
+                <h3>Related Articles</h3>
+                <div class="articles-grid">
+                    <a href="../../news/technical/power-optimization.html" class="article-card">
+                        <h4>Optimizing Power Consumption with STM32</h4>
+                        <p>Learn advanced techniques for minimizing power in STM32 designs using low-power modes</p>
+                    </a>
+                    <a href="../../news/technical/sic-design.html" class="article-card">
+                        <h4>Designing with Silicon Carbide: Best Practices</h4>
+                        <p>Comprehensive guide to implementing SiC devices in power applications</p>
+                    </a>
+                    <a href="../../news/technical/sic-gate-drivers.html" class="article-card">
+                        <h4>SiC Gate Drivers: Selection and Implementation</h4>
+                        <p>How to properly drive SiC MOSFETs for optimal performance</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Contact Sidebar -->
+    <section class="contact-sidebar">
+        <div class="container">
+            <h3>Need SiC Design Support?</h3>
+            <p>Our power systems experts can help with SiC component selection and design implementation.</p>
+            <ul>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <div>WhatsApp: +86 15013702378</div>
+                </li>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fab fa-weixin"></i></div>
+                    <div>WeChat: +86 18612518271</div>
+                </li>
+                <li class="contact-item">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <div>Email: power-tech@elec-distributor.com</div>
+                </li>
+            </ul>
+            <a href="../../contact.html" class="btn btn-primary">Request Power Design Consultation</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>LiTong Group</h3>
+                    <p>Global authorized distributor of STMicroelectronics components with technical expertise and reliable supply chain.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="../../products/microcontrollers/index.html">STM32 MCUs</a></li>
+                        <li><a href="../../products/microcontrollers/index.html">STM8 MCUs</a></li>
+                        <li><a href="../../products/power-devices/index.html">Power Devices</a></li>
+                        <li><a href="../../products/sensors/index.html">MEMS Sensors</a></li>
+                        <li><a href="../../products/analog/index.html">Analog & Power</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="../../solutions/smart-home/index.html">Smart Home</a></li>
+                        <li><a href="../../solutions/industrial/index.html">Industrial</a></li>
+                        <li><a href="../../solutions/automotive/index.html">Automotive</a></li>
+                        <li><a href="../../solutions/medical/index.html">Medical</a></li>
+                        <li><a href="../../solutions/power-charging/index.html">Power & Charging</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><a href="../../contact.html">Global Offices</a></li>
+                        <li><a href="../../contact.html">Request Quote</a></li>
+                        <li><a href="../../contact.html">Technical Support</a></li>
+                        <li><a href="../../contact.html">Sample Request</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LiTong Group. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="../../sitemap.xml">Sitemap</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+</body>
+</html>
