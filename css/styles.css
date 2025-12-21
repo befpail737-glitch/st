@@ -1984,6 +1984,34 @@ textarea:focus,
       grid-template-columns: repeat(3, 1fr) !important;
     }
   }
+
+  /* Additional forced multi-column layouts */
+  .page-content .container > div:not(.contact-sidebar):not(.section-title):not(.breadcrumb) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: var(--spacing-xl) !important;
+  }
+
+  /* Override any flexbox layouts that might interfere */
+  .flex, .flex-row, .flex-col, .flex-wrap {
+    display: grid !important;
+  }
+
+  /* Force specific sections to multi-column */
+  .company-overview .grid,
+  .authorization .grid,
+  .team-expertise .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  @media (min-width: 768px) {
+    .company-overview .grid,
+    .authorization .grid,
+    .team-expertise .grid {
+      grid-template-columns: repeat(4, 1fr) !important;
+    }
+  }
 }
 
 /* XL breakpoint grid classes */
