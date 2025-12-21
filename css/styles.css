@@ -276,6 +276,46 @@ p {
   .lg-grid-cols-10 { grid-template-columns: repeat(10, 1fr); }
   .lg-grid-cols-11 { grid-template-columns: repeat(11, 1fr); }
   .lg-grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+
+  /* Tailwind-style responsive grid classes with colon notation */
+  .sm\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .sm\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .sm\:grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .sm\:grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
+  .sm\:grid-cols-7 { grid-template-columns: repeat(7, 1fr); }
+  .sm\:grid-cols-8 { grid-template-columns: repeat(8, 1fr); }
+  .sm\:grid-cols-9 { grid-template-columns: repeat(9, 1fr); }
+  .sm\:grid-cols-10 { grid-template-columns: repeat(10, 1fr); }
+  .sm\:grid-cols-11 { grid-template-columns: repeat(11, 1fr); }
+  .sm\:grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+
+  .md\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .md\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .md\:grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .md\:grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
+  .md\:grid-cols-7 { grid-template-columns: repeat(7, 1fr); }
+  .md\:grid-cols-8 { grid-template-columns: repeat(8, 1fr); }
+  .md\:grid-cols-9 { grid-template-columns: repeat(9, 1fr); }
+  .md\:grid-cols-10 { grid-template-columns: repeat(10, 1fr); }
+  .md\:grid-cols-11 { grid-template-columns: repeat(11, 1fr); }
+  .md\:grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+
+  .lg\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+  .lg\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .lg\:grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .lg\:grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
+  .lg\:grid-cols-7 { grid-template-columns: repeat(7, 1fr); }
+  .lg\:grid-cols-8 { grid-template-columns: repeat(8, 1fr); }
+  .lg\:grid-cols-9 { grid-template-columns: repeat(9, 1fr); }
+  .lg\:grid-cols-10 { grid-template-columns: repeat(10, 1fr); }
+  .lg\:grid-cols-11 { grid-template-columns: repeat(11, 1fr); }
+  .lg\:grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
 }
 
 /* 页面主布局 */
@@ -1606,4 +1646,237 @@ textarea:focus,
   font-size: var(--font-size-lg);
   max-width: 700px;
   margin: var(--spacing-lg) auto 0;
+}
+
+/* Product Detail Page Styles */
+.product-detail,
+.solution-detail,
+.article-content {
+  padding: var(--section-padding);
+}
+
+.product-header,
+.solution-header,
+.article-header {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  padding-bottom: var(--spacing-xl);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.product-header h1,
+.solution-header h1,
+.article-header h1 {
+  color: var(--text-primary);
+  font-size: var(--font-size-3xl);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.3;
+}
+
+.product-subtitle,
+.solution-subtitle,
+.article-meta {
+  color: var(--text-secondary);
+  font-size: var(--font-size-lg);
+  margin-bottom: 0;
+}
+
+/* Product Grid Layout */
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-2xl);
+  margin: var(--spacing-xl) 0;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.product-image {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: var(--background-gray);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.product-image img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+}
+
+.product-specs {
+  background: var(--background-light);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.product-specs h2,
+.bom-section h3 {
+  color: var(--primary-color);
+  margin-top: 0;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--border-color);
+}
+
+/* Solution Diagram */
+.solution-diagram {
+  text-align: center;
+  margin: var(--spacing-xl) 0;
+  padding: var(--spacing-xl);
+  background: var(--background-gray);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+}
+
+.solution-diagram img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Product Description */
+.product-description,
+.solution-description,
+.article-body {
+  margin: var(--spacing-2xl) 0;
+  line-height: 1.7;
+}
+
+.product-description h2,
+.solution-description h2,
+.article-body h2 {
+  color: var(--primary-color);
+  margin: var(--spacing-2xl) 0 var(--spacing-lg) 0;
+  padding-bottom: var(--spacing-md);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.product-description h3,
+.solution-description h3,
+.article-body h3 {
+  color: var(--text-primary);
+  margin: var(--spacing-xl) 0 var(--spacing-md) 0;
+}
+
+.product-description ul,
+.solution-description ul,
+.article-body ul {
+  margin: var(--spacing-md) 0;
+  padding-left: var(--spacing-xl);
+}
+
+.product-description li,
+.solution-description li,
+.article-body li {
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Related Products Section */
+.related-products {
+  margin: var(--spacing-3xl) 0;
+  padding-top: var(--spacing-2xl);
+  border-top: 1px solid var(--border-color);
+}
+
+.related-products h3 {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  color: var(--primary-color);
+  font-size: var(--font-size-2xl);
+}
+
+/* Article Specific Styles */
+.article-intro {
+  font-size: var(--font-size-lg);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: var(--spacing-lg) 0 var(--spacing-xl);
+  padding: var(--spacing-lg);
+  background: var(--secondary-color);
+  border-left: 4px solid var(--primary-color);
+  border-radius: var(--radius-sm);
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-lg);
+  justify-content: center;
+  margin: var(--spacing-lg) 0;
+  color: var(--text-secondary);
+}
+
+.article-meta .date,
+.article-meta .author,
+.article-meta .read-time {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* BOM Section */
+.bom-section {
+  margin: var(--spacing-2xl) 0;
+  overflow-x: auto;
+}
+
+/* Responsive adjustments for detail pages */
+@media (max-width: 768px) {
+  .product-header,
+  .solution-header,
+  .article-header {
+    text-align: left;
+  }
+
+  .product-header h1,
+  .solution-header h1,
+  .article-header h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .product-grid {
+    gap: var(--spacing-xl);
+  }
+}
+
+/* XL breakpoint grid classes */
+@media (min-width: var(--breakpoint-xl)) {
+  .xl-grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+  .xl-grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .xl-grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .xl-grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .xl-grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .xl-grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
+  .xl-grid-cols-7 { grid-template-columns: repeat(7, 1fr); }
+  .xl-grid-cols-8 { grid-template-columns: repeat(8, 1fr); }
+  .xl-grid-cols-9 { grid-template-columns: repeat(9, 1fr); }
+  .xl-grid-cols-10 { grid-template-columns: repeat(10, 1fr); }
+  .xl-grid-cols-11 { grid-template-columns: repeat(11, 1fr); }
+  .xl-grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+
+  /* Tailwind-style responsive grid classes with colon notation for XL */
+  .xl\:grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+  .xl\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .xl\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .xl\:grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .xl\:grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .xl\:grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
+  .xl\:grid-cols-7 { grid-template-columns: repeat(7, 1fr); }
+  .xl\:grid-cols-8 { grid-template-columns: repeat(8, 1fr); }
+  .xl\:grid-cols-9 { grid-template-columns: repeat(9, 1fr); }
+  .xl\:grid-cols-10 { grid-template-columns: repeat(10, 1fr); }
+  .xl\:grid-cols-11 { grid-template-columns: repeat(11, 1fr); }
+  .xl\:grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
 }
