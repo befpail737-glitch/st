@@ -1926,6 +1926,64 @@ textarea:focus,
   .grid > * {
     min-width: 0;
   }
+
+  /* Force multi-column layout on specific sections */
+  .news-categories,
+  .featured-news .grid,
+  .recent-updates .updates-list,
+  .support-categories,
+  .core-services,
+  .global-presence .grid,
+  .direct-contact .grid,
+  .global-offices .grid,
+  .contact-form .grid,
+  .service-areas {
+    display: grid !important;
+  }
+
+  /* Specific multi-column layouts for different screen sizes */
+  .news-categories,
+  .support-categories,
+  .core-services,
+  .service-areas {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: var(--spacing-lg) !important;
+  }
+
+  .featured-news .grid,
+  .direct-contact .grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: var(--spacing-lg) !important;
+  }
+
+  /* Responsive adjustments */
+  @media (min-width: 768px) {
+    .news-categories,
+    .support-categories,
+    .core-services,
+    .service-areas {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .featured-news .grid,
+    .direct-contact .grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .news-categories,
+    .support-categories,
+    .core-services,
+    .service-areas {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+
+    .featured-news .grid,
+    .direct-contact .grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+  }
 }
 
 /* XL breakpoint grid classes */
