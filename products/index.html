@@ -57,10 +57,10 @@
     <!-- Page Content -->
     <section class="page-content">
         <div class="container">
-            <h1>STMicroelectronics Products</h1>
-            <p class="page-intro">As an authorized STMicroelectronics distributor, we offer a comprehensive range of ST components with technical expertise and reliable supply chain. Explore our product categories below:</p>
-            
-            <div class="products-grid">
+            <h1 class="text-center">STMicroelectronics Products</h1>
+            <p class="page-intro text-center">As an authorized STMicroelectronics distributor, we offer a comprehensive range of ST components with technical expertise and reliable supply chain. Explore our product categories below:</p>
+
+            <div class="products-grid grid md-grid-cols-2 lg-grid-cols-3 gap-8 mt-8">
                 <a href="microcontrollers/index.html" class="product-card">
                     <div class="icon">
                         <i class="fas fa-microchip"></i>
@@ -106,34 +106,44 @@
             </div>
 
             <!-- Product Overview Section -->
-            <div class="product-overview">
-                <h2>Why Choose ST Components</h2>
-                <div class="overview-grid">
-                    <div class="overview-card">
-                        <h3>Innovation Leadership</h3>
+            <div class="product-overview mt-12">
+                <div class="section-title text-center mb-12">
+                    <h2>Why Choose ST Components</h2>
+                    <p>Discover the advantages of STMicroelectronics solutions</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Innovation Leadership</h3>
                         <p>ST is a global leader in microelectronics with a strong focus on innovation and R&D. Our product portfolio includes cutting-edge technologies in microcontrollers, sensors, and power solutions.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Ecosystem Support</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Ecosystem Support</h3>
                         <p>Comprehensive development tools, software libraries, and technical documentation to accelerate your design process. STM32Cube ecosystem provides everything needed for rapid prototyping and development.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Quality Assurance</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Quality Assurance</h3>
                         <p>All ST components meet the highest quality and reliability standards. We ensure authentic products with full traceability and certification.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Global Supply</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Global Supply</h3>
                         <p>Reliable global supply chain with inventory management and just-in-time delivery options to support your production schedules.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Quick Search -->
-            <div class="search-section">
-                <h2>Find Your ST Component</h2>
-                <div class="search-container">
-                    <input type="text" class="filter-input" placeholder="Search by part number, function, or keyword...">
-                    <button class="btn btn-primary">Search</button>
+            <div class="search-section mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Find Your ST Component</h2>
+                    <p>Search for specific parts or browse by function</p>
+                </div>
+
+                <div class="search-container mx-auto">
+                    <div class="flex flex-col md:flex-row gap-4 w-full max-w-2xl">
+                        <input type="text" class="filter-input flex-grow p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Search by part number, function, or keyword...">
+                        <button class="btn btn-primary px-6">Search</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -158,7 +168,7 @@
                     <div>Email: technical@elec-distributor.com</div>
                 </li>
             </ul>
-            <a href="../contact.html" class="btn btn-primary">Contact Technical Support</a>
+            <a href="../contact.html" class="btn btn-primary mt-4">Contact Technical Support</a>
         </div>
     </section>
 

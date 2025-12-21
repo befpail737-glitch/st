@@ -57,10 +57,10 @@
     <!-- Page Content -->
     <section class="page-content">
         <div class="container">
-            <h1>ST Power Devices</h1>
-            <p class="page-intro">STMicroelectronics offers a comprehensive portfolio of power semiconductors including low, medium, and high-voltage MOSFETs, IGBTs, and the latest wide-bandgap technologies like silicon carbide (SiC) and gallium nitride (GaN). Our power solutions address the needs of various applications from battery-powered devices to high-power industrial and automotive systems.</p>
-            
-            <div class="products-grid">
+            <h1 class="text-center">ST Power Devices</h1>
+            <p class="page-intro text-center">STMicroelectronics offers a comprehensive portfolio of power semiconductors including low, medium, and high-voltage MOSFETs, IGBTs, and the latest wide-bandgap technologies like silicon carbide (SiC) and gallium nitride (GaN). Our power solutions address the needs of various applications from battery-powered devices to high-power industrial and automotive systems.</p>
+
+            <div class="products-grid grid md-grid-cols-2 lg-grid-cols-3 gap-8 mt-8">
                 <a href="mosfet.html" class="product-card">
                     <div class="icon">
                         <i class="fas fa-bolt"></i>
@@ -92,145 +92,176 @@
             </div>
 
             <!-- Product Overview Section -->
-            <div class="product-overview">
-                <h2>Power Management Advantages</h2>
-                <div class="overview-grid">
-                    <div class="overview-card">
-                        <h3>Energy Efficiency</h3>
+            <div class="product-overview mt-12">
+                <div class="section-title text-center mb-12">
+                    <h2>Power Management Advantages</h2>
+                    <p>Why choose ST's power management solutions</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Energy Efficiency</h3>
                         <p>Our power devices are designed with advanced technologies to minimize power losses and maximize energy efficiency in all applications.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Wide Product Range</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Wide Product Range</h3>
                         <p>From low-power consumer applications to high-power industrial inverters, we offer the right solution for every power requirement.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Advanced Packaging</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Advanced Packaging</h3>
                         <p>Innovative packages like PowerFLAT and STOT-227 that offer improved thermal performance and space efficiency.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>System Solution</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">System Solution</h3>
                         <p>Complete power solutions combining controllers, power devices, and protection ICs for rapid deployment.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Product Table Example -->
-            <div class="product-table-section">
-                <h2>Popular Power Device Series</h2>
-                <table class="product-table">
-                    <thead>
-                        <tr>
-                            <th>Part Number</th>
-                            <th>Series</th>
-                            <th>Type</th>
-                            <th>Voltage (V)</th>
-                            <th>Current (A)</th>
-                            <th>Applications</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>STW11NM60ND</td>
-                            <td>STPOWER MDmesh™</td>
-                            <td>MOSFET</td>
-                            <td>600</td>
-                            <td>11</td>
-                            <td>Power adapters, SMPS</td>
-                        </tr>
-                        <tr>
-                            <td>STGAP1S60K</td>
-                            <td>STGAP</td>
-                            <td>IGBT Driver</td>
-                            <td>1200</td>
-                            <td>2</td>
-                            <td>Solar, industrial</td>
-                        </tr>
-                        <tr>
-                            <td>STW20N150K6</td>
-                            <td>STPOWER MDmesh™ K6</td>
-                            <td>MOSFET</td>
-                            <td>1500</td>
-                            <td>20</td>
-                            <td>High voltage SMPS</td>
-                        </tr>
-                        <tr>
-                            <td>STP30N100Z</td>
-                            <td>STPOWER SuperMESH3</td>
-                            <td>MOSFET</td>
-                            <td>1000</td>
-                            <td>30</td>
-                            <td>Solar inverters</td>
-                        </tr>
-                        <tr>
-                            <td>STW20N130K6</td>
-                            <td>STPOWER MDmesh™ K6</td>
-                            <td>MOSFET</td>
-                            <td>1300</td>
-                            <td>20</td>
-                            <td>Power factor correction</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="product-table-section mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Popular Power Device Series</h2>
+                    <p>Key products in our power device portfolio</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="product-table w-full">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th class="p-4 text-left">Part Number</th>
+                                <th class="p-4 text-left">Series</th>
+                                <th class="p-4 text-left">Type</th>
+                                <th class="p-4 text-left">Voltage (V)</th>
+                                <th class="p-4 text-left">Current (A)</th>
+                                <th class="p-4 text-left">Applications</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4">STW11NM60ND</td>
+                                <td class="p-4">STPOWER MDmesh™</td>
+                                <td class="p-4">MOSFET</td>
+                                <td class="p-4">600</td>
+                                <td class="p-4">11</td>
+                                <td class="p-4">Power adapters, SMPS</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4">STGAP1S60K</td>
+                                <td class="p-4">STGAP</td>
+                                <td class="p-4">IGBT Driver</td>
+                                <td class="p-4">1200</td>
+                                <td class="p-4">2</td>
+                                <td class="p-4">Solar, industrial</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4">STW20N150K6</td>
+                                <td class="p-4">STPOWER MDmesh™ K6</td>
+                                <td class="p-4">MOSFET</td>
+                                <td class="p-4">1500</td>
+                                <td class="p-4">20</td>
+                                <td class="p-4">High voltage SMPS</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4">STP30N100Z</td>
+                                <td class="p-4">STPOWER SuperMESH3</td>
+                                <td class="p-4">MOSFET</td>
+                                <td class="p-4">1000</td>
+                                <td class="p-4">30</td>
+                                <td class="p-4">Solar inverters</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-4">STW20N130K6</td>
+                                <td class="p-4">STPOWER MDmesh™ K6</td>
+                                <td class="p-4">MOSFET</td>
+                                <td class="p-4">1300</td>
+                                <td class="p-4">20</td>
+                                <td class="p-4">Power factor correction</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- Selection Guide -->
-            <div class="selection-guide">
-                <h2>Selecting the Right Power Device</h2>
-                <p>Choosing the correct power device is critical for system performance. Our technical team can help you select the optimal solution based on your specific requirements:</p>
-                <ul>
-                    <li><strong>Voltage requirements</strong>: Breakdown voltage for safe operation</li>
-                    <li><strong>Current needs</strong>: Continuous and peak current ratings</li>
-                    <li><strong>Switching frequency</strong>: Losses vary significantly with frequency</li>
-                    <li><strong>Thermal constraints</strong>: Package thermal resistance and cooling options</li>
-                    <li><strong>Cost targets</strong>: Balancing performance with budget constraints</li>
-                    <li><strong>Application specifics</strong>: Automotive, industrial, or consumer requirements</li>
-                </ul>
-                
-                <a href="../../support/power-selection.html" class="btn btn-primary">View Power Device Selection Guide</a>
+            <div class="selection-guide mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Selecting the Right Power Device</h2>
+                    <p>Key considerations for optimal power device selection</p>
+                </div>
+
+                <p class="text-center mb-6">Choosing the correct power device is critical for system performance. Our technical team can help you select the optimal solution based on your specific requirements:</p>
+
+                <div class="card p-6 mb-8">
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Voltage requirements</strong>: Breakdown voltage for safe operation</li>
+                        <li><strong>Current needs</strong>: Continuous and peak current ratings</li>
+                        <li><strong>Switching frequency</strong>: Losses vary significantly with frequency</li>
+                        <li><strong>Thermal constraints</strong>: Package thermal resistance and cooling options</li>
+                        <li><strong>Cost targets</strong>: Balancing performance with budget constraints</li>
+                        <li><strong>Application specifics</strong>: Automotive, industrial, or consumer requirements</li>
+                    </ul>
+                </div>
+
+                <div class="text-center">
+                    <a href="../../support/power-selection.html" class="btn btn-primary">View Power Device Selection Guide</a>
+                </div>
             </div>
 
             <!-- FAE Insight -->
-            <div class="fae-insight">
-                <h3>Field Application Engineer Insight</h3>
-                <p><strong>SiC in High-Power Applications:</strong> Silicon Carbide MOSFETs are revolutionizing high-power applications like electric vehicle chargers and industrial power supplies. With their superior switching performance and ability to operate at higher temperatures, SiC devices can reduce system size by up to 50% compared to silicon equivalents. When designing with SiC, special attention must be paid to gate drive circuits due to different threshold voltage characteristics.</p>
+            <div class="fae-insight mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Field Application Engineer Insight</h2>
+                    <p>Expert recommendations and application notes</p>
+                </div>
+
+                <div class="card p-6 bg-blue-50 border-l-4 border-primary">
+                    <h3 class="text-xl font-semibold mb-3">SiC in High-Power Applications</h3>
+                    <p><strong>SiC in High-Power Applications:</strong> Silicon Carbide MOSFETs are revolutionizing high-power applications like electric vehicle chargers and industrial power supplies. With their superior switching performance and ability to operate at higher temperatures, SiC devices can reduce system size by up to 50% compared to silicon equivalents. When designing with SiC, special attention must be paid to gate drive circuits due to different threshold voltage characteristics.</p>
+                </div>
             </div>
 
             <!-- FAQ Section -->
-            <div class="faq-section">
-                <h3>Frequently Asked Questions</h3>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        What's the difference between ST's MDmesh and SuperMESH technologies?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            <p>MDmesh technology is optimized for high-voltage applications (typically >500V) and offers the lowest specific on-resistance for a given die size. SuperMESH technology is designed for lower voltage applications and provides an optimal balance of on-resistance and gate charge, making it ideal for high-frequency switching applications.</p>
+            <div class="faq-section mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Common questions about power devices</p>
+                </div>
+
+                <div class="max-w-3xl mx-auto">
+                    <div class="faq-item border border-gray-200 rounded-lg mb-4 overflow-hidden">
+                        <div class="faq-question p-5 cursor-pointer flex justify-between items-center">
+                            What's the difference between ST's MDmesh and SuperMESH technologies?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content p-5 bg-gray-50">
+                                <p>MDmesh technology is optimized for high-voltage applications (typically >500V) and offers the lowest specific on-resistance for a given die size. SuperMESH technology is designed for lower voltage applications and provides an optimal balance of on-resistance and gate charge, making it ideal for high-frequency switching applications.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        When should I use SiC instead of Silicon MOSFETs?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            <p>Silicon Carbide devices are ideal for high-voltage applications (>600V) where their superior switching performance and temperature capabilities can justify the higher cost. They're particularly beneficial in applications requiring high efficiency at high frequency, such as high-power density power supplies and electric vehicle systems.</p>
+
+                    <div class="faq-item border border-gray-200 rounded-lg mb-4 overflow-hidden">
+                        <div class="faq-question p-5 cursor-pointer flex justify-between items-center">
+                            When should I use SiC instead of Silicon MOSFETs?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content p-5 bg-gray-50">
+                                <p>Silicon Carbide devices are ideal for high-voltage applications (>600V) where their superior switching performance and temperature capabilities can justify the higher cost. They're particularly beneficial in applications requiring high efficiency at high frequency, such as high-power density power supplies and electric vehicle systems.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        What are the key parameters to consider when selecting a MOSFET?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            <p>The key parameters include breakdown voltage (V<sub>DS</sub>), on-resistance (R<sub>DS(on)</sub>), gate charge (Q<sub>g</sub>), and thermal resistance. For switching applications, you should also consider switching times and safe operating area (SOA). For power efficiency, the primary concern is minimizing conduction losses (R<sub>DS(on)</sub>) and switching losses (Q<sub>g</sub>).</p>
+
+                    <div class="faq-item border border-gray-200 rounded-lg overflow-hidden">
+                        <div class="faq-question p-5 cursor-pointer flex justify-between items-center">
+                            What are the key parameters to consider when selecting a MOSFET?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content p-5 bg-gray-50">
+                                <p>The key parameters include breakdown voltage (V<sub>DS</sub>), on-resistance (R<sub>DS(on)</sub>), gate charge (Q<sub>g</sub>), and thermal resistance. For switching applications, you should also consider switching times and safe operating area (SOA). For power efficiency, the primary concern is minimizing conduction losses (R<sub>DS(on)</sub>) and switching losses (Q<sub>g</sub>).</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -257,7 +288,7 @@
                     <div>Email: power-tech@elec-distributor.com</div>
                 </li>
             </ul>
-            <a href="../../contact.html" class="btn btn-primary">Request Power Design Consultation</a>
+            <a href="../../contact.html" class="btn btn-primary mt-4">Request Power Design Consultation</a>
         </div>
     </section>
 

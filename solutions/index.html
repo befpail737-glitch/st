@@ -57,10 +57,10 @@
     <!-- Page Content -->
     <section class="page-content">
         <div class="container">
-            <h1>ST Solutions & Applications</h1>
-            <p class="page-intro">Our expertly designed solutions leverage STMicroelectronics' comprehensive product portfolio to address the challenges of today's most demanding applications. From concept to implementation, we provide complete system solutions with reference designs, software support, and technical expertise.</p>
-            
-            <div class="solutions-grid">
+            <h1 class="text-center">ST Solutions & Applications</h1>
+            <p class="page-intro text-center">Our expertly designed solutions leverage STMicroelectronics' comprehensive product portfolio to address the challenges of today's most demanding applications. From concept to implementation, we provide complete system solutions with reference designs, software support, and technical expertise.</p>
+
+            <div class="solutions-grid grid md-grid-cols-2 lg-grid-cols-3 gap-8 mt-8">
                 <a href="smart-home/index.html" class="solution-card">
                     <div class="icon">
                         <i class="fas fa-home"></i>
@@ -106,37 +106,55 @@
             </div>
 
             <!-- Solution Overview Section -->
-            <div class="solution-overview">
-                <h2>Why Our Solutions</h2>
-                <div class="overview-grid">
-                    <div class="overview-card">
-                        <h3>Proven Technology</h3>
+            <div class="solution-overview mt-12">
+                <div class="section-title text-center mb-12">
+                    <h2>Why Our Solutions</h2>
+                    <p>Discover the advantages of our solution approach</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Proven Technology</h3>
                         <p>Leverage ST's industry-leading semiconductor technology with our engineering expertise to deliver reliable, high-performance solutions.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Rapid Development</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Rapid Development</h3>
                         <p>Reduce time-to-market with our reference designs, development tools, and ready-to-use software libraries.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Comprehensive Support</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Comprehensive Support</h3>
                         <p>From initial design to production, our technical team provides continuous support throughout your project lifecycle.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Scalable Designs</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Scalable Designs</h3>
                         <p>Solutions designed for scalability, from prototype to high-volume production, with optimized BOM recommendations.</p>
                     </div>
                 </div>
             </div>
 
             <!-- BOM List Feature -->
-            <div class="bom-section">
-                <h2>Featured Solution BOMs</h2>
-                <p>Each solution includes a recommended bill of materials (BOM) with direct links to our component pages:</p>
-                <ul>
-                    <li><a href="smart-home/index.html">Smart Home Gateway BOM</a> - Complete Matter-compatible design</li>
-                    <li><a href="industrial/index.html">Servo Drive BOM</a> - High-precision motor control system</li>
-                    <li><a href="automotive/index.html">OBC BOM</a> - Electric vehicle charging solution</li>
-                </ul>
+            <div class="bom-section mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Featured Solution BOMs</h2>
+                    <p>Complete component lists for our reference designs</p>
+                </div>
+
+                <p class="text-center">Each solution includes a recommended bill of materials (BOM) with direct links to our component pages:</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+                    <div class="card p-6">
+                        <h3 class="font-semibold text-lg mb-3"><a href="smart-home/index.html" class="text-primary hover:underline">Smart Home Gateway BOM</a></h3>
+                        <p class="text-gray-600">Complete Matter-compatible design</p>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="font-semibold text-lg mb-3"><a href="industrial/index.html" class="text-primary hover:underline">Servo Drive BOM</a></h3>
+                        <p class="text-gray-600">High-precision motor control system</p>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="font-semibold text-lg mb-3"><a href="automotive/index.html" class="text-primary hover:underline">OBC BOM</a></h3>
+                        <p class="text-gray-600">Electric vehicle charging solution</p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -160,7 +178,7 @@
                     <div>Email: solutions@elec-distributor.com</div>
                 </li>
             </ul>
-            <a href="../contact.html" class="btn btn-primary">Request Solution Consultation</a>
+            <a href="../contact.html" class="btn btn-primary mt-4">Request Solution Consultation</a>
         </div>
     </section>
 

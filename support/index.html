@@ -57,46 +57,46 @@
     <!-- Page Content -->
     <section class="page-content">
         <div class="container">
-            <h1>Technical Support & Resources</h1>
-            <p class="page-intro">Our comprehensive technical support services provide the resources and expertise needed to successfully implement STMicroelectronics components in your designs. From initial concept to production, our field application engineers and technical resources are here to assist you.</p>
-            
-            <div class="support-categories">
-                <a href="stm32-ecosystem/index.html" class="support-card">
+            <h1 class="text-center">Technical Support & Resources</h1>
+            <p class="page-intro text-center">Our comprehensive technical support services provide the resources and expertise needed to successfully implement STMicroelectronics components in your designs. From initial concept to production, our field application engineers and technical resources are here to assist you.</p>
+
+            <div class="support-categories grid md-grid-cols-2 lg-grid-cols-3 gap-8 mt-8">
+                <a href="stm32-ecosystem/index.html" class="solution-card">
                     <div class="icon">
                         <i class="fab fa-usb"></i>
                     </div>
                     <h3>STM32 Ecosystem</h3>
                     <p>CubeMX, HAL libraries, IDE configuration</p>
                 </a>
-                <a href="motor-control/index.html" class="support-card">
+                <a href="motor-control/index.html" class="solution-card">
                     <div class="icon">
                         <i class="fas fa-sync-alt"></i>
                     </div>
                     <h3>Motor Control</h3>
                     <p>FOC algorithms, STSPIN drivers</p>
                 </a>
-                <a href="wireless-connectivity/index.html" class="support-card">
+                <a href="wireless-connectivity/index.html" class="solution-card">
                     <div class="icon">
                         <i class="fas fa-wifi"></i>
                     </div>
                     <h3>Wireless Connectivity</h3>
                     <p>STM32WB/WL, Bluetooth, LoRa</p>
                 </a>
-                <a href="power-management/index.html" class="support-card">
+                <a href="power-management/index.html" class="solution-card">
                     <div class="icon">
                         <i class="fas fa-battery-three-quarters"></i>
                     </div>
                     <h3>Power Management</h3>
                     <p>SMPS design, SiC applications</p>
                 </a>
-                <a href="selection-guides/index.html" class="support-card">
+                <a href="selection-guides/index.html" class="solution-card">
                     <div class="icon">
                         <i class="fas fa-book"></i>
                     </div>
                     <h3>Selection Guides</h3>
                     <p>Component selection resources</p>
                 </a>
-                <a href="application-notes/index.html" class="support-card">
+                <a href="application-notes/index.html" class="solution-card">
                     <div class="icon">
                         <i class="fas fa-file-alt"></i>
                     </div>
@@ -106,89 +106,101 @@
             </div>
 
             <!-- Support Overview -->
-            <div class="support-overview">
-                <h2>Our Support Services</h2>
-                <div class="overview-grid">
-                    <div class="overview-card">
-                        <h3>Field Application Engineers</h3>
+            <div class="support-overview mt-12">
+                <div class="section-title text-center mb-12">
+                    <h2>Our Support Services</h2>
+                    <p>Comprehensive technical assistance at every stage of your project</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Field Application Engineers</h3>
                         <p>Access to experienced FAEs with deep knowledge of ST products and applications. Our engineers provide design assistance, troubleshooting, and technical validation.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Development Tools</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Development Tools</h3>
                         <p>Complete access to ST's development ecosystem including STM32CubeIDE, evaluation boards, and design simulation tools.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Technical Documentation</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Technical Documentation</h3>
                         <p>Comprehensive libraries of datasheets, application notes, reference designs, and technical guides for all ST products.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Online Resources</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Online Resources</h3>
                         <p>Direct access to ST's online tools, simulators, and component selection tools to accelerate your design process.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Featured Resources -->
-            <div class="featured-resources">
-                <h2>Featured Technical Resources</h2>
-                <div class="resources-grid">
-                    <div class="resource-card">
-                        <div class="icon">
-                            <i class="fas fa-download"></i>
+            <div class="featured-resources mt-12">
+                <div class="section-title text-center mb-12">
+                    <h2>Featured Technical Resources</h2>
+                    <p>Essential tools and documents to accelerate your development</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="card p-6">
+                        <div class="icon text-center mb-4">
+                            <i class="fas fa-download text-primary text-3xl"></i>
                         </div>
-                        <h3>STM32CubeMX Guide</h3>
-                        <p>Complete guide to configuring STM32 microcontrollers with the CubeMX tool.</p>
-                        <a href="#" class="btn btn-secondary">Download</a>
+                        <h3 class="text-xl font-semibold mb-3 text-center">STM32CubeMX Guide</h3>
+                        <p class="text-center text-gray-600 mb-4">Complete guide to configuring STM32 microcontrollers with the CubeMX tool.</p>
+                        <a href="#" class="btn btn-secondary w-full">Download</a>
                     </div>
-                    <div class="resource-card">
-                        <div class="icon">
-                            <i class="fas fa-download"></i>
+                    <div class="card p-6">
+                        <div class="icon text-center mb-4">
+                            <i class="fas fa-download text-primary text-3xl"></i>
                         </div>
-                        <h3>MOSFET Selection Tool</h3>
-                        <p>Interactive tool for selecting the right power MOSFET for your application.</p>
-                        <a href="#" class="btn btn-secondary">Access Tool</a>
+                        <h3 class="text-xl font-semibold mb-3 text-center">MOSFET Selection Tool</h3>
+                        <p class="text-center text-gray-600 mb-4">Interactive tool for selecting the right power MOSFET for your application.</p>
+                        <a href="#" class="btn btn-secondary w-full">Access Tool</a>
                     </div>
-                    <div class="resource-card">
-                        <div class="icon">
-                            <i class="fas fa-download"></i>
+                    <div class="card p-6">
+                        <div class="icon text-center mb-4">
+                            <i class="fas fa-download text-primary text-3xl"></i>
                         </div>
-                        <h3>Bluetooth Design Guide</h3>
-                        <p>Best practices for implementing Bluetooth LE with STM32WB microcontrollers.</p>
-                        <a href="#" class="btn btn-secondary">Download</a>
+                        <h3 class="text-xl font-semibold mb-3 text-center">Bluetooth Design Guide</h3>
+                        <p class="text-center text-gray-600 mb-4">Best practices for implementing Bluetooth LE with STM32WB microcontrollers.</p>
+                        <a href="#" class="btn btn-secondary w-full">Download</a>
                     </div>
-                    <div class="resource-card">
-                        <div class="icon">
-                            <i class="fas fa-download"></i>
+                    <div class="card p-6">
+                        <div class="icon text-center mb-4">
+                            <i class="fas fa-download text-primary text-3xl"></i>
                         </div>
-                        <h3>Sensor Fusion Tutorial</h3>
-                        <p>Implementing advanced motion tracking with ST's MEMS sensors.</p>
-                        <a href="#" class="btn btn-secondary">Download</a>
+                        <h3 class="text-xl font-semibold mb-3 text-center">Sensor Fusion Tutorial</h3>
+                        <p class="text-center text-gray-600 mb-4">Implementing advanced motion tracking with ST's MEMS sensors.</p>
+                        <a href="#" class="btn btn-secondary w-full">Download</a>
                     </div>
                 </div>
             </div>
 
             <!-- Support Process -->
-            <div class="support-process">
-                <h2>How to Get Technical Support</h2>
-                <div class="process-steps">
-                    <div class="step">
-                        <div class="step-number">1</div>
-                        <h3>Identify Need</h3>
+            <div class="support-process mt-12">
+                <div class="section-title text-center mb-12">
+                    <h2>How to Get Technical Support</h2>
+                    <p>Follow these simple steps to receive expert assistance</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="card p-6 text-center">
+                        <div class="step-number text-primary text-5xl font-bold mb-4">1</div>
+                        <h3 class="text-xl font-semibold mb-3">Identify Need</h3>
                         <p>Determine the specific technical challenge or question you need assistance with.</p>
                     </div>
-                    <div class="step">
-                        <div class="step-number">2</div>
-                        <h3>Choose Channel</h3>
+                    <div class="card p-6 text-center">
+                        <div class="step-number text-primary text-5xl font-bold mb-4">2</div>
+                        <h3 class="text-xl font-semibold mb-3">Choose Channel</h3>
                         <p>Select the most appropriate support channel for your needs (online resources, email, or direct FAE).</p>
                     </div>
-                    <div class="step">
-                        <div class="step-number">3</div>
-                        <h3>Submit Request</h3>
+                    <div class="card p-6 text-center">
+                        <div class="step-number text-primary text-5xl font-bold mb-4">3</div>
+                        <h3 class="text-xl font-semibold mb-3">Submit Request</h3>
                         <p>Provide detailed information about your application, requirements, and specific challenges.</p>
                     </div>
-                    <div class="step">
-                        <div class="step-number">4</div>
-                        <h3>Receive Support</h3>
+                    <div class="card p-6 text-center">
+                        <div class="step-number text-primary text-5xl font-bold mb-4">4</div>
+                        <h3 class="text-xl font-semibold mb-3">Receive Support</h3>
                         <p>Our technical team will provide guidance, resources, or schedule a consultation as needed.</p>
                     </div>
                 </div>
@@ -215,7 +227,7 @@
                     <div>Email: support@elec-distributor.com</div>
                 </li>
             </ul>
-            <a href="../contact.html" class="btn btn-primary">Request Technical Support</a>
+            <a href="../contact.html" class="btn btn-primary mt-4">Request Technical Support</a>
         </div>
     </section>
 

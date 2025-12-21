@@ -57,10 +57,10 @@
     <!-- Page Content -->
     <section class="page-content">
         <div class="container">
-            <h1>ST MEMS Sensors</h1>
-            <p class="page-intro">STMicroelectronics is a world leader in MEMS (Micro-Electro-Mechanical Systems) sensor technology, offering the widest portfolio of sensing solutions. Our MEMS sensors include accelerometers, gyroscopes, pressure sensors, and environmental sensors that enable smart, connected, and autonomous systems across all market segments. These sensors are known for their accuracy, low power consumption, and robust performance.</p>
-            
-            <div class="products-grid">
+            <h1 class="text-center">ST MEMS Sensors</h1>
+            <p class="page-intro text-center">STMicroelectronics is a world leader in MEMS (Micro-Electro-Mechanical Systems) sensor technology, offering the widest portfolio of sensing solutions. Our MEMS sensors include accelerometers, gyroscopes, pressure sensors, and environmental sensors that enable smart, connected, and autonomous systems across all market segments. These sensors are known for their accuracy, low power consumption, and robust performance.</p>
+
+            <div class="products-grid grid md-grid-cols-2 lg-grid-cols-3 gap-8 mt-8">
                 <a href="accelerometers.html" class="product-card">
                     <div class="icon">
                         <i class="fas fa-drafting-compass"></i>
@@ -99,133 +99,164 @@
             </div>
 
             <!-- Product Overview Section -->
-            <div class="product-overview">
-                <h2>MEMS Sensor Advantages</h2>
-                <div class="overview-grid">
-                    <div class="overview-card">
-                        <h3>Industry Leading Portfolio</h3>
+            <div class="product-overview mt-12">
+                <div class="section-title text-center mb-12">
+                    <h2>MEMS Sensor Advantages</h2>
+                    <p>Why choose ST's MEMS sensor solutions</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Industry Leading Portfolio</h3>
                         <p>Comprehensive range of MEMS sensors in all form factors, from ultra-compact devices to high-performance sensors for demanding applications.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Proven Reliability</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Proven Reliability</h3>
                         <p>ST's MEMS technology is deployed in billions of devices with exceptional reliability and long-term stability.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Low Power Consumption</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Low Power Consumption</h3>
                         <p>Advanced power management features and ultra-low power modes for battery-operated applications.</p>
                     </div>
-                    <div class="overview-card">
-                        <h3>Smart Features</h3>
+                    <div class="advantage-card">
+                        <h3 class="text-xl font-semibold mb-3">Smart Features</h3>
                         <p>Integrated signal processing, programmable thresholds, and wake-up functions reduce host processor load.</p>
                     </div>
                 </div>
             </div>
 
             <!-- Product Table Example -->
-            <div class="product-table-section">
-                <h2>Popular MEMS Sensor Series</h2>
-                <table class="product-table">
-                    <thead>
-                        <tr>
-                            <th>Part Number</th>
-                            <th>Sensor Type</th>
-                            <th>Key Features</th>
-                            <th>Applications</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>ISM330DHCX</td>
-                            <td>6-axis IMU</td>
-                            <td>3D accelerometer + 3D gyroscope, AI functions</td>
-                            <td>AR/VR, wearables, IoT</td>
-                        </tr>
-                        <tr>
-                            <td>LSM6DSOX</td>
-                            <td>6-axis IMU</td>
-                            <td>3D accelerometer + 3D gyroscope, OIS</td>
-                            <td>Smartphones, tablets</td>
-                        </tr>
-                        <tr>
-                            <td>LPS22HH</td>
-                            <td>Pressure sensor</td>
-                            <td>260-1260 hPa, MEMS capacitive</td>
-                            <td>Barometers, altimeters</td>
-                        </tr>
-                        <tr>
-                            <td>HTS221</td>
-                            <td>Humidity sensor</td>
-                            <td>Capacitive, 0-100% RH</td>
-                            <td>Wearables, home automation</td>
-                        </tr>
-                        <tr>
-                            <td>VL53L5CX</td>
-                            <td>Distance sensor</td>
-                            <td>4x4 array, 4m range</td>
-                            <td>AR/VR, robotics, security</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="product-table-section mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Popular MEMS Sensor Series</h2>
+                    <p>Key products in our MEMS sensor portfolio</p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="product-table w-full">
+                        <thead>
+                            <tr class="bg-primary text-white">
+                                <th class="p-4 text-left">Part Number</th>
+                                <th class="p-4 text-left">Sensor Type</th>
+                                <th class="p-4 text-left">Key Features</th>
+                                <th class="p-4 text-left">Applications</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4">ISM330DHCX</td>
+                                <td class="p-4">6-axis IMU</td>
+                                <td class="p-4">3D accelerometer + 3D gyroscope, AI functions</td>
+                                <td class="p-4">AR/VR, wearables, IoT</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4">LSM6DSOX</td>
+                                <td class="p-4">6-axis IMU</td>
+                                <td class="p-4">3D accelerometer + 3D gyroscope, OIS</td>
+                                <td class="p-4">Smartphones, tablets</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4">LPS22HH</td>
+                                <td class="p-4">Pressure sensor</td>
+                                <td class="p-4">260-1260 hPa, MEMS capacitive</td>
+                                <td class="p-4">Barometers, altimeters</td>
+                            </tr>
+                            <tr class="border-b border-gray-200 hover:bg-gray-50">
+                                <td class="p-4">HTS221</td>
+                                <td class="p-4">Humidity sensor</td>
+                                <td class="p-4">Capacitive, 0-100% RH</td>
+                                <td class="p-4">Wearables, home automation</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-4">VL53L5CX</td>
+                                <td class="p-4">Distance sensor</td>
+                                <td class="p-4">4x4 array, 4m range</td>
+                                <td class="p-4">AR/VR, robotics, security</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <!-- Selection Guide -->
-            <div class="selection-guide">
-                <h2>Selecting the Right MEMS Sensor</h2>
-                <p>Choosing the appropriate MEMS sensor depends on your specific application requirements. Consider these key factors:</p>
-                <ul>
-                    <li><strong>Measurement type</strong>: Acceleration, rotation, pressure, temperature, humidity</li>
-                    <li><strong>Sensitivity requirements</strong>: Resolution and precision needed</li>
-                    <li><strong>Power consumption</strong>: Critical for battery-operated devices</li>
-                    <li><strong>Package size</strong>: Space constraints in your design</li>
-                    <li><strong>Data rate</strong>: How frequently measurements need to be taken</li>
-                    <li><strong>Environmental conditions</strong>: Operating temperature, humidity, shock/vibration</li>
-                </ul>
-                
-                <a href="../../support/sensor-selection.html" class="btn btn-primary">View Sensor Selection Guide</a>
+            <div class="selection-guide mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Selecting the Right MEMS Sensor</h2>
+                    <p>Key considerations for optimal sensor selection</p>
+                </div>
+
+                <p class="text-center mb-6">Choosing the appropriate MEMS sensor depends on your specific application requirements. Consider these key factors:</p>
+
+                <div class="card p-6 mb-8">
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Measurement type</strong>: Acceleration, rotation, pressure, temperature, humidity</li>
+                        <li><strong>Sensitivity requirements</strong>: Resolution and precision needed</li>
+                        <li><strong>Power consumption</strong>: Critical for battery-operated devices</li>
+                        <li><strong>Package size</strong>: Space constraints in your design</li>
+                        <li><strong>Data rate</strong>: How frequently measurements need to be taken</li>
+                        <li><strong>Environmental conditions</strong>: Operating temperature, humidity, shock/vibration</li>
+                    </ul>
+                </div>
+
+                <div class="text-center">
+                    <a href="../../support/sensor-selection.html" class="btn btn-primary">View Sensor Selection Guide</a>
+                </div>
             </div>
 
             <!-- FAE Insight -->
-            <div class="fae-insight">
-                <h3>Field Application Engineer Insight</h3>
-                <p><strong>Sensor Fusion in IoT Applications:</strong> Combining multiple MEMS sensors can provide rich environmental and motion data with minimal power impact. For example, using an accelerometer with a pressure sensor enables accurate activity tracking with altimeter capabilities. When implementing sensor fusion algorithms, proper calibration and alignment of sensor axes are critical for accurate results. ST's software libraries simplify sensor fusion implementation.</p>
+            <div class="fae-insight mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Field Application Engineer Insight</h2>
+                    <p>Expert recommendations and application notes</p>
+                </div>
+
+                <div class="card p-6 bg-blue-50 border-l-4 border-primary">
+                    <h3 class="text-xl font-semibold mb-3">Sensor Fusion in IoT Applications</h3>
+                    <p><strong>Sensor Fusion in IoT Applications:</strong> Combining multiple MEMS sensors can provide rich environmental and motion data with minimal power impact. For example, using an accelerometer with a pressure sensor enables accurate activity tracking with altimeter capabilities. When implementing sensor fusion algorithms, proper calibration and alignment of sensor axes are critical for accurate results. ST's software libraries simplify sensor fusion implementation.</p>
+                </div>
             </div>
 
             <!-- FAQ Section -->
-            <div class="faq-section">
-                <h3>Frequently Asked Questions</h3>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        What's the difference between accelerometers and gyroscopes?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            <p>Accelerometers measure linear acceleration and can detect tilt relative to gravity, while gyroscopes measure angular rotation rate. An accelerometer can tell you which direction is 'up' but can't detect rotation around that axis, whereas a gyroscope can measure rotation but has no concept of 'up'. Combining both sensors provides complete motion tracking.</p>
+            <div class="faq-section mt-12">
+                <div class="section-title text-center mb-8">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Common questions about MEMS sensors</p>
+                </div>
+
+                <div class="max-w-3xl mx-auto">
+                    <div class="faq-item border border-gray-200 rounded-lg mb-4 overflow-hidden">
+                        <div class="faq-question p-5 cursor-pointer flex justify-between items-center">
+                            What's the difference between accelerometers and gyroscopes?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content p-5 bg-gray-50">
+                                <p>Accelerometers measure linear acceleration and can detect tilt relative to gravity, while gyroscopes measure angular rotation rate. An accelerometer can tell you which direction is 'up' but can't detect rotation around that axis, whereas a gyroscope can measure rotation but has no concept of 'up'. Combining both sensors provides complete motion tracking.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        How do I calibrate MEMS sensors?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            <p>Calibration methods vary by sensor type. Accelerometers typically require static position calibration to establish the gravity vector, while gyroscopes need to be calibrated with zero rotation. Magnetometers require hard-iron and soft-iron calibration. Most ST sensors include self-test features and ST provides calibration software libraries for complex applications.</p>
+
+                    <div class="faq-item border border-gray-200 rounded-lg mb-4 overflow-hidden">
+                        <div class="faq-question p-5 cursor-pointer flex justify-between items-center">
+                            How do I calibrate MEMS sensors?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content p-5 bg-gray-50">
+                                <p>Calibration methods vary by sensor type. Accelerometers typically require static position calibration to establish the gravity vector, while gyroscopes need to be calibrated with zero rotation. Magnetometers require hard-iron and soft-iron calibration. Most ST sensors include self-test features and ST provides calibration software libraries for complex applications.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-                
-                <div class="faq-item">
-                    <div class="faq-question">
-                        What is AI processing in ST's IMUs?
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                    <div class="faq-answer">
-                        <div class="faq-answer-content">
-                            <p>ST's advanced IMUs include machine learning cores (MLC) that can recognize specific motion patterns and gestures without waking up the main processor. This allows for always-on activity recognition with minimal power consumption, ideal for wearables and IoT applications.</p>
+
+                    <div class="faq-item border border-gray-200 rounded-lg overflow-hidden">
+                        <div class="faq-question p-5 cursor-pointer flex justify-between items-center">
+                            What is AI processing in ST's IMUs?
+                            <i class="fas fa-chevron-down faq-icon"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content p-5 bg-gray-50">
+                                <p>ST's advanced IMUs include machine learning cores (MLC) that can recognize specific motion patterns and gestures without waking up the main processor. This allows for always-on activity recognition with minimal power consumption, ideal for wearables and IoT applications.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -252,7 +283,7 @@
                     <div>Email: sensor-tech@elec-distributor.com</div>
                 </li>
             </ul>
-            <a href="../../contact.html" class="btn btn-primary">Request Sensor Consultation</a>
+            <a href="../../contact.html" class="btn btn-primary mt-4">Request Sensor Consultation</a>
         </div>
     </section>
 
