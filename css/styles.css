@@ -1913,6 +1913,19 @@ textarea:focus,
       grid-template-columns: repeat(4, 1fr);
     }
   }
+
+  /* Ensure grid display with higher specificity */
+  .container .grid,
+  section .grid,
+  div.grid {
+    display: grid !important;
+    width: 100% !important;
+  }
+
+  /* Ensure grid items have appropriate width */
+  .grid > * {
+    min-width: 0;
+  }
 }
 
 /* XL breakpoint grid classes */
