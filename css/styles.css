@@ -1849,6 +1849,70 @@ textarea:focus,
   .product-grid {
     gap: var(--spacing-xl);
   }
+
+  /* Common multi-column grid layouts */
+  .grid-2-col {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .grid-4-col {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Responsive multi-column layouts */
+  .grid-2-col-sm {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: var(--breakpoint-sm)) {
+    .grid-2-col-sm {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .grid-2-col-md {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: var(--breakpoint-md)) {
+    .grid-2-col-md {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .grid-3-col-md {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: var(--breakpoint-md)) {
+    .grid-3-col-md {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .grid-3-col-lg {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: var(--breakpoint-lg)) {
+    .grid-3-col-lg {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .grid-4-col-lg {
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: var(--breakpoint-lg)) {
+    .grid-4-col-lg {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
 }
 
 /* XL breakpoint grid classes */
